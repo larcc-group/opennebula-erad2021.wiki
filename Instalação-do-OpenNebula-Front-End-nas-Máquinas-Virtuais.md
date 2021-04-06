@@ -1,14 +1,5 @@
-# Preparando o SO para hospedar o ambiente de nuvem.
-## Configuração dos nomes dos Hosts
-Primeiramente, é necessário que todas as máquinas tenham seus nomes e IPs inseridos no arquivo em ``\etc\hosts`` de todas as máquinas. Desta forma o OpenNebula usa nomes ao invez de IPs.
-
-Atualizações?
-Bridges Linux?
-Conferir se os nodos suportam virtualização?
-O que mais precisa ser feito?
-
 # Instalação do OpenNebula Front-end
-Nesta Wiki será descrito como foi é realizada a instalação e configuração do OpenNebula na máquina virtual. Todo o passo-a-passo seguiu a documentação criada pelo time de desenvolvimento do OpenNebula, disponível [aqui](https://docs.opennebula.io/5.12/deployment/opennebula_installation/frontend_installation.html).
+Nesta sessão será descrito como é realizada a instalação e configuração do OpenNebula. Todo o passo-a-passo seguiu a documentação criada pelo time de desenvolvimento do OpenNebula, disponível [aqui](https://docs.opennebula.io/5.12/deployment/opennebula_installation/frontend_installation.html).
 
 ## 1 Passo. Adicionar os repositórios do Opennebula
 **Executar o comando:** ``sudo wget -q -O- https://downloads.opennebula.io/repo/repo.key | apt-key add -``
@@ -40,9 +31,7 @@ Por exemplo, o parâmetro AUTH_DRIVER usualmente é mostrado como "core" e parâ
 ## 6 Passo. Configurar SSH sem senha
 Quando o OpenNebula Front-end foi instalado, ele criou uma chave privada e o usuário oneadmin. É necessário logar no Front-end e usar o usuário oneadmin.
 
-**Executar como usuário comum:** ``sudo su``
-
-**Executar como usuário root:** ``su oneadmin``
+**Executar como usuário root:** ``sudo su oneadmin``
 
 Uma vez logado no usuário oneadmin, entrar na pasta onde está a chave SSH:
 
@@ -108,3 +97,12 @@ Caso o status apareça como err, verifique o log em ``/var/log/one/oned.log`` do
 # Criar uma rede
 
 # Baixar Templates
+
+# Preparando o SO para hospedar o ambiente de nuvem.
+## Configuração dos nomes dos Hosts
+Primeiramente, é necessário que todas as máquinas tenham seus nomes e IPs inseridos no arquivo em ``\etc\hosts`` de todas as máquinas. Desta forma o OpenNebula usa nomes ao invez de IPs.
+
+Atualizações?
+Bridges Linux?
+Conferir se os nodos suportam virtualização?
+O que mais precisa ser feito?
