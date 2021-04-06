@@ -1,35 +1,6 @@
-# Recursos computacionais disponíveis no Frontend.
-## Processador
-2 cores de um Chip Intel Xeon a 3.2 GHz
-## Memória
-6 GB de RAM
-## Discos
-No mínimo 100 GB disponível
-
 # Preparando o SO para hospedar o ambiente de nuvem.
 ## Configuração dos nomes dos Hosts
-Primeiramente, é necessário que todas as máquinas tenham seus nomes e IPs inseridos no arquivo em ``\etc\hosts`` de todas as máquinas. Desta forma o OpenNebula usa nomes ao invez de IPs. A lista abaixo contem a informação atual:
-
-192.168.40.74	SUNSTONE
-
-192.168.40.130	FUSCA01
-
-
-192.168.20.10	DODGE01
-
-192.168.20.11	DODGE02
-
-192.168.20.12	DODGE03
-
-192.168.20.49	MASERATI01
-
-192.168.20.100	MUSTANG01
-
-192.168.20.101	MUSTANG02
-
-192.168.20.102	MUSTANG03
-
-192.168.20.92	MUSTANG04
+Primeiramente, é necessário que todas as máquinas tenham seus nomes e IPs inseridos no arquivo em ``\etc\hosts`` de todas as máquinas. Desta forma o OpenNebula usa nomes ao invez de IPs.
 
 Atualizações?
 Bridges Linux?
@@ -37,7 +8,7 @@ Conferir se os nodos suportam virtualização?
 O que mais precisa ser feito?
 
 # Instalação do OpenNebula Front-end
-Nesta Wiki será descrito como foi feita a instalação e configuração do OpenNebula na máquina virtual. Todo o passo-a-passo seguiu a documentação criada pelo time de desenvolvimento do OpenNebula, disponível [aqui](https://docs.opennebula.io/5.12/deployment/opennebula_installation/frontend_installation.html).
+Nesta Wiki será descrito como foi é realizada a instalação e configuração do OpenNebula na máquina virtual. Todo o passo-a-passo seguiu a documentação criada pelo time de desenvolvimento do OpenNebula, disponível [aqui](https://docs.opennebula.io/5.12/deployment/opennebula_installation/frontend_installation.html).
 
 ## 1 Passo. Adicionar os repositórios do Opennebula
 **Executar o comando:** ``sudo wget -q -O- https://downloads.opennebula.io/repo/repo.key | apt-key add -``
@@ -69,7 +40,7 @@ Por exemplo, o parâmetro AUTH_DRIVER usualmente é mostrado como "core" e parâ
 ## 6 Passo. Configurar SSH sem senha
 Quando o OpenNebula Front-end foi instalado, ele criou uma chave privada e o usuário oneadmin. É necessário logar no Front-end e usar o usuário oneadmin.
 
-**Executar como usuário larcc:** ``sudo su``
+**Executar como usuário comum:** ``sudo su``
 
 **Executar como usuário root:** ``su oneadmin``
 
@@ -83,40 +54,40 @@ Nesta pasta encontra-se as chaves privada (id.rsa) e pública (id.rsa.pub) e o d
 
 Vale lembrar que os nomes dos nodos nos pŕoximos comandos devem ser substituidos pelos nomes dos nodos aos quais se deseja adicionar. Crie a pasta known_hosts executando o seguinte comando:
 
-``ssh-keyscan sunstone DODGE01 DODGE02 DODGE03 >> /var/lib/one/.ssh/known_hosts``
+``ssh-keyscan sunstone nodo1 nodo2 nodoN >> /var/lib/one/.ssh/known_hosts``
 
 Agora será necessário distribuir a chave pública (id.rsa.pub) e o arquivo known_hosts. É necessário estar logado com o usuário oneadmin:
 
-``ssh-copy-id -i /var/lib/one/.ssh/id_rsa.pub DODGE01``
+``ssh-copy-id -i /var/lib/one/.ssh/id_rsa.pub nodo1``
 
-``ssh-copy-id -i /var/lib/one/.ssh/id_rsa.pub DODGE02``
+``ssh-copy-id -i /var/lib/one/.ssh/id_rsa.pub nodo2``
 
-``ssh-copy-id -i /var/lib/one/.ssh/id_rsa.pub DODGE03``
+``ssh-copy-id -i /var/lib/one/.ssh/id_rsa.pub nodoN``
 
-``scp -p /var/lib/one/.ssh/known_hosts DODGE01:/var/lib/one/.ssh/``
+``scp -p /var/lib/one/.ssh/known_hosts nodo1:/var/lib/one/.ssh/``
 
-``scp -p /var/lib/one/.ssh/known_hosts DODGE02:/var/lib/one/.ssh/``
+``scp -p /var/lib/one/.ssh/known_hosts nodo2:/var/lib/one/.ssh/``
 
-``scp -p /var/lib/one/.ssh/known_hosts DODGE03:/var/lib/one/.ssh/``
+``scp -p /var/lib/one/.ssh/known_hosts nodoN:/var/lib/one/.ssh/``
 
-Valide se as conexões SSH estão funcionando. Para isso execute apartir do Front-end execute:
+Valide se as conexões SSH estão funcionando. Para isso execute apartir do host Front-end:
 
-``ssh SUNSTONE``
+``ssh nodoN``
 
 Depois teste a conexão SSH com os nodos apartir do Front-end:
 
-``ssh DODGE01``
+``ssh Nodo1``
 
-``ssh SUNSTONE``
+``ssh Nodo2``
 
-``ssh DODGE02``
+``ssh NodoN``
 
 Lembre-se que a conexão entre os nodos e para com o Front-end deve acontecer no usuário oneadmin sem senha. Desta forma quando as VMs foram criadas o OpenNebula conseguirá copiar as VMs atravez do SSH para os nodos.
 
 
 ## 7 Passo. Adicionar o Nodo ao OpenNebula
 
-Para adicionar um nodo ao OpenNebula é necessário realizar o login em [OpenNebula](http://138.94.76.170:8090/). [Aqui](https://docs.opennebula.io/5.12/deployment/node_installation/kvm_node_installation.html#step-7-adding-a-host-to-opennebula) encontra-se o manual de instalção e configuração do OpenNebula para adicionar nodos, podendo ser seguido para adicionar todos os futuros servidores. O usuário é oneadmin e a senha foi criada durante a instalação do OpenNebula, podendo ser encontrada na máquina front end, logar com o usuário oneadmin e digitar o comando:
+Para adicionar um nodo ao OpenNebula é necessário realizar o login no Sunstone (interface Web OpenNebula). [Aqui](https://docs.opennebula.io/5.12/deployment/node_installation/kvm_node_installation.html#step-7-adding-a-host-to-opennebula) encontra-se o manual de instalção e configuração do OpenNebula para adicionar nodos, podendo ser seguido para adicionar todos os futuros servidores. O usuário é oneadmin e a senha foi criada durante a instalação do OpenNebula, podendo ser encontrada na máquina front end, logar com o usuário oneadmin e digitar o comando:
 
 ``cat ~/.one/one_auth``
 
