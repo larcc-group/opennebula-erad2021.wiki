@@ -93,15 +93,15 @@ Para adicionar um nodo ao OpenNebula é necessário realizar o login no Sunstone
 
 Após, no lado esquerdo ir em Infrastructure > Hosts. Clicar no botao de +.
 
-![Cloud_1](https://github.com/larcc-group/nebula-cloud/blob/main/img/cloud_1.png)
+![Cloud_1](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/cloud_1.png)
 
 Em Type deixe a opção KVM selecionada, e em Hostname adicione o nome da máquina.
 
-![Cloud_2](https://github.com/larcc-group/nebula-cloud/blob/main/img/cloud_2.png)
+![Cloud_2](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/cloud_2.png)
 
 Por fim, verifique se a máquina adicionada aparece com o status ON. Isso deve acontecer em até 1 min após sua adicão ao Front-end. 
 
-![Cloud_3](https://github.com/larcc-group/nebula-cloud/blob/main/img/cloud_3.png)
+![Cloud_3](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/cloud_3.png)
 
 Caso o status apareça como err, verifique o log em ``/var/log/one/oned.log`` do front-end. Provavelmente o problema esta relacionado ao SSH.
 
