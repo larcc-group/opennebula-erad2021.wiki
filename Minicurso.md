@@ -1,14 +1,8 @@
 ![ERAD2021](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/ERAD2021.png)
 
-Esta é a página para documentação do minicurso ERAD 2021.
+Esta é a página para documentação do minicurso ERAD 2021 com o passo-a-passo da instalação, configuração e testes realizados.
 
-## Detalhamento das Páginas desta Wiki
 
-A seguir serão explicados os conteúdos dos arquivos presentes nesta Wiki.
-
-### [Instalação do OpenNebula em Máquinas Virtuais](https://github.com/larcc-group/nebula-cloud/wiki/Instala%C3%A7%C3%A3o-do-OpenNebula-Front-End-nas-M%C3%A1quinas-Virtuais)
-
-Nesta página esta documentado o procedimento utilizado para instalar o OpenNebula Front-end, assim como os nodos KVM. Além disso são exemplificados como adicionar um nodo ao OpenNebula Sunstone e como criar novo acesso e novo usuário..
 # Instalação do OpenNebula Front-end
 Nesta sessão será descrito como é realizada a instalação e configuração do OpenNebula. Todo o passo-a-passo seguiu a documentação criada pelo time de desenvolvimento do OpenNebula, disponível [aqui](https://docs.opennebula.io/5.12/deployment/opennebula_installation/frontend_installation.html).
 
