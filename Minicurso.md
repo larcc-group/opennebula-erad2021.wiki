@@ -6,7 +6,6 @@ Esta é a página para documentação do minicurso ERAD 2021 com o passo-a-passo
 ## Configuração dos nomes dos Hosts
 Primeiramente, é necessário que todas as máquinas tenham seus nomes e IPs inseridos no arquivo em ``\etc\hosts`` de todas as máquinas. Desta forma o OpenNebula usa nomes ao invez de IPs.
 
-# Preparando o SO
 Este manual foca exclusivamente na instalação de nodos do OpenNebula a serem adicionados à nuvem. Porém, é necessário a execução de etapas anteriores como instalação e atualização do sistema operacional, configuração de rede, verificação do suporte a virtualização. [Aqui](https://github.com/larcc-group/sys-admin/wiki/OpenNebula-Node) é possível encontrar uma documentação para realizar tais etapas, neste manual se presume que tais configurações já foram realizadas de forma efetiva.
 
 # Instalação do OpenNebula Front-end
