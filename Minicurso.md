@@ -2,6 +2,12 @@
 
 Esta é a página para documentação do minicurso ERAD 2021 com o passo-a-passo da instalação, configuração e testes realizados.
 
+# Preparando o SO para hospedar o ambiente de nuvem.
+## Configuração dos nomes dos Hosts
+Primeiramente, é necessário que todas as máquinas tenham seus nomes e IPs inseridos no arquivo em ``\etc\hosts`` de todas as máquinas. Desta forma o OpenNebula usa nomes ao invez de IPs.
+
+# Preparando o SO
+Este manual foca exclusivamente na instalação de nodos do OpenNebula a serem adicionados à nuvem. Porém, é necessário a execução de etapas anteriores como instalação e atualização do sistema operacional, configuração de rede, verificação do suporte a virtualização. [Aqui](https://github.com/larcc-group/sys-admin/wiki/OpenNebula-Node) é possível encontrar uma documentação para realizar tais etapas, neste manual se presume que tais configurações já foram realizadas de forma efetiva.
 
 # Instalação do OpenNebula Front-end
 Nesta sessão será descrito como é realizada a instalação e configuração do OpenNebula. Todo o passo-a-passo seguiu a documentação criada pelo time de desenvolvimento do OpenNebula, disponível [aqui](https://docs.opennebula.io/5.12/deployment/opennebula_installation/frontend_installation.html).
@@ -103,17 +109,13 @@ Caso o status apareça como err, verifique o log em ``/var/log/one/oned.log`` do
 
 # Baixar Templates
 
-# Preparando o SO para hospedar o ambiente de nuvem.
-## Configuração dos nomes dos Hosts
-Primeiramente, é necessário que todas as máquinas tenham seus nomes e IPs inseridos no arquivo em ``\etc\hosts`` de todas as máquinas. Desta forma o OpenNebula usa nomes ao invez de IPs.
+
 
 Atualizações?
 Bridges Linux?
 Conferir se os nodos suportam virtualização?
 O que mais precisa ser feito?
 
-# Preparando o SO
-Este manual foca exclusivamente na instalação de nodos do OpenNebula a serem adicionados à nuvem. Porém, é necessário a execução de etapas anteriores como instalação e atualização do sistema operacional, configuração de rede, verificação do suporte a virtualização. [Aqui](https://github.com/larcc-group/sys-admin/wiki/OpenNebula-Node) é possível encontrar uma documentação para realizar tais etapas, neste manual se presume que tais configurações já foram realizadas de forma efetiva.
 
 # Instalação do OpenNebula Node KVM
 Para adicionar nodos no Front-end, primeiramente devemos instalar os serviços para adicionar o nodo. A seguir será descrito como esse processo foi feito. Todo o passo-a-passo seguiu a documentação criada pelo time de desenvolvimento do OpenNebula, disponível [aqui](https://docs.opennebula.io/5.12/deployment/node_installation/kvm_node_installation.html).
