@@ -2,29 +2,23 @@
 
 Esta é a página para documentação do minicurso ERAD 2021 com o passo-a-passo da instalação, configuração e testes realizados.
 
-# Preparando o SO para hospedar o ambiente de nuvem.
-## Configuração dos nomes dos Hosts
-Primeiramente, é necessário que todas as máquinas tenham seus nomes e IPs inseridos no arquivo em ``\etc\hosts`` de todas as máquinas. Desta forma o OpenNebula usa nomes ao invez de IPs.
-
-Este manual foca exclusivamente na instalação de nodos do OpenNebula a serem adicionados à nuvem. Porém, é necessário a execução de etapas anteriores como instalação e atualização do sistema operacional, configuração de rede, verificação do suporte a virtualização. [Aqui](https://github.com/larcc-group/sys-admin/wiki/OpenNebula-Node) é possível encontrar uma documentação para realizar tais etapas, neste manual se presume que tais configurações já foram realizadas de forma efetiva.
 
 # Instalação do OpenNebula Front-end
-Nesta sessão será descrito como é realizada a instalação e configuração do OpenNebula. Todo o passo-a-passo seguiu a documentação criada pelo time de desenvolvimento do OpenNebula, disponível [aqui](https://docs.opennebula.io/5.12/deployment/opennebula_installation/frontend_installation.html).
+Nesta sessão será descrito como é realizada a instalação e configuração do OpenNebula. Todo o passo-a-passo seguiu a documentação criada pelo time de desenvolvimento do OpenNebula, disponível [aqui](https://docs.opennebula.io/6.0/installation_and_configuration/frontend_installation/install.html).
 
 ## 1 Passo. Adicionar os repositórios do Opennebula
-**Executar o comando:** ``sudo wget -q -O- https://downloads.opennebula.io/repo/repo.key | apt-key add -``
 
-**Ubuntu 20.04 - OpenNebula Versão Comunitária:** ``sudo echo "deb https://downloads.opennebula.io/repo/5.12/Ubuntu/20.04 stable opennebula" > /etc/apt/sources.list.d/opennebula.list``
+Primeiro devemos **atualizar o sistema com usuário root:** ``apt update -y && apt upgrade -y`` e instalar alguns pacotes ``apt-get -y install gnupg wget apt-transport-https``
 
-**Atualizar:** ``sudo apt-get update``
+
+Após,adicione a chave GPG de assinatura do repositório **executar o comando com usuário root:** ``wget -q -O- https://downloads.opennebula.io/repo/repo.key | apt-key add -``
+
+Adicione o repositório: **Este comando é valido para o sistema Ubuntu 20.04 - OpenNebula Versão Comunitária:** ``echo "deb https://downloads.opennebula.io/repo/6.0/Ubuntu/20.04 stable opennebula" > /etc/apt/sources.list.d/opennebula.list``
+
+Atualize o apt: ``apt update``
 
 ## 2 Passo. Instalar o Software do OpenNebula
-**Executar como sudo:** ``sudo apt-get install opennebula opennebula-sunstone opennebula-gate opennebula-flow``
-
-## 3 Passo. Instalar o Ruby. O ruby é necessário no OpenNebula para instalar os pacotes e configurações padrão do OpenNebula.
-**Executar como sudo:** ``sudo  test -L /usr/share/one/gems && unlink /usr/share/one/gems``
-
-**Executar como sudo:** ``sudo /usr/share/one/install_gems``
+**Executar como root:** ``apt-get -y install opennebula opennebula-sunstone opennebula-fireedge opennebula-gate opennebula-flow opennebula-provision``
 
 ## 4 Passo. Iniciar o OpenNebula
 **Serviço OpenNebula:** ``sudo systemctl start opennebula``
