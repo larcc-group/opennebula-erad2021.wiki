@@ -23,6 +23,7 @@ Atualize o apt: ``apt update``
 Modificar o arquivo ``/etc/one/sunstone-server.conf``, comentando as duas ultimas linhas do arquivo.
 
 ``#:private_fireedge_endpoint: http://localhost:2616``
+
 ``#:public_fireedge_endpoint: http://localhost:2616``
 
 Este passo é necessário para desabilitar uma funcionalidade nova do OpenNebula, conhecida como FireEdge, que esta fora do escopo deste minicurso.
