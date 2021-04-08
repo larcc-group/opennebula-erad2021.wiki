@@ -60,27 +60,9 @@ Adicione um usuário com permissões de root. Para isso utilize o comando adduse
 
 Tambem é necessário configurar um ponte Linux (bridge) na rede dos nodos. Posteriormente, ao definir a rede no OpenNebula, você especificará o nome desta ponte e o OpenNebula saberá que deve conectar a VM a esta ponte, dando-lhe assim conectividade com o dispositivo físico da rede conectado à ponte.
 
-Para isso crie um arquivo yaml com o seguinte comando: ``sudo touch /etc/netplan/rede.yaml``. Dentro deste arquivo define-se os endereços IP e argumentos da rede, sendo estes individuais para cada máquina. Em nosso caso, a interface física presente é a ``eth0`` e sobre esta criaremos a bridge. Abaixo adicionaremos o conteúdo do arquivo de rede comentado.
+Para isso crie um arquivo yaml com o seguinte comando: ``sudo touch /etc/netplan/rede.yaml``. Dentro deste arquivo define-se os endereços IP e argumentos da rede, sendo estes individuais para cada máquina. Em nosso caso, a interface física presente é a ``eth0`` e sobre esta criaremos a bridge. Abaixo adicionaremos uma imagem alusiva ao conteúdo do arquivo de rede com comentarios.
 
-``
-network:
-  ethernets:
-          eth0:
-                  dhcp4: false
-                  dhcp6: false
-  bridges:
-          br0:
-                interfaces: [eth0]
-                dhcp4: false
-                addresses:
-                - 192.168.20.182/24
-                gateway4: 192.168.20.1
-                nameservers:
-                        addresses:
-                        - 8.8.8.8
-  version: 2
-``
-
+![rede](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede.png)
 
 
 
