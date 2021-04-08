@@ -60,13 +60,13 @@ Adicione um usuário com permissões de root. Para isso utilize o comando adduse
 
 Tambem é necessário configurar um ponte Linux (bridge) na rede dos nodos. Posteriormente, ao definir a rede no OpenNebula, você especificará o nome desta ponte e o OpenNebula saberá que deve conectar a VM a esta ponte, dando-lhe assim conectividade com o dispositivo físico da rede conectado à ponte.
 
-Para isso crie um arquivo yaml com o seguinte comando: ``sudo touch /etc/netplan/rede.yaml``. Dentro deste arquivo define-se os endereços IP e argumentos da rede, sendo estes individuais para cada máquina. Em nosso caso, a interface física presente é a ``eth0`` e sobre esta criaremos a bridge. Abaixo adicionaremos uma imagem alusiva ao conteúdo do arquivo de rede com comentarios.
+Para isso crie um arquivo yaml com o seguinte comando: ``sudo touch /etc/netplan/rede.yaml``. Dentro deste arquivo define-se os endereços IP e argumentos da rede, sendo estes individuais para cada máquina. Em nosso caso, a interface física presente é a ``eth0`` e sobre esta criaremos a bridge. Abaixo adicionaremos uma imagem alusiva ao conteúdo do arquivo de rede com comentários. Modifique-o conforme o nome/endereços de sua rede.
 
 ![rede](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede.png)
 
+Tome cuidado com a identação deste documento. Para aplicar as configurações de rede utilize o comando ``sudo netplan apply``, e caso nenhuma mensagem de erro aparecer, a identação e utilização dos argumentos foram usados de forma acertiva. 
 
-
-Após realizar ambas as alterações reinicia a máquina para aplicá-las (``reboot``).
+Após realizar as alterações se reinicia a máquina para aplicá-las (``reboot``). Uma vez realizada essa configuração, pode-se visualizar a bridge usando o comando ``ìp a``, onde deve ser mostrada um interface br0, neste caso.
 
 ## Adicionar os repositórios do Opennebula
 
@@ -76,12 +76,9 @@ Agora adicione o repositório: **este comando é valido especificamente para o s
 
 Atualize o apt: ``apt update``
 
-
 ## Instalar o Software do OpenNebula Node
 
 Para realizar esta instalação podemos usuar o usuário criado (para realizar login nele, basta digitar su $USER, em nosso caso ``su erad``), e o comando.``sudo apt-get -y install opennebula-node-lxc``
-
-
 
 ## 6 Passo. Configurar SSH sem senha
 Quando o OpenNebula Front-end foi instalado, ele criou uma chave privada e o usuário oneadmin. É necessário logar no Front-end e usar o usuário oneadmin.
