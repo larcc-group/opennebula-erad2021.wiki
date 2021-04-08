@@ -12,7 +12,7 @@ Primeiro devemos **atualizar o sistema com usuário root:** ``apt update -y && a
 
 É necessário modificar o hostname e a lista de hosts. Para isso, modifique o arquivo em ``/etc/hostname`` e em ``/etc/hosts``. No primeiro adicione o nome do host (em nosso caso usamos o nome erad-front). No segundo arquivo adicione o ip (para verificar o ip do host use o comando ``ip a``) e o nome dado ao host na segunda linha. Após realizar ambas as alterações reinicia a máquina para aplicá-las (``reboot``).
 
-Adicione um usuário com permissões de root. Para isso utilize o comando adduser $USER, substituindo o $USER pelo nome do usuário. Em nosso caso utilizaremos o nome erad ``adduser erad``, digite a senha desejada e confirme a criação do mesmo. Agora utilize o comando ``visudo`` para delegar permissões ao usuário. Dentro do arquivo que será aberto, adicione uma entrada no item **# User privilege specification** linha 20. A primeira entrada será do usuaŕio root. Basta clonar essa linha e substituir o nome do usuário, pelo criado recentemente. Em nosso caso, esta entrada seria ``erad ALL=(ALL:ALL) ALL``.
+Adicione um usuário com permissões de root. Para isso utilize o comando adduser $USER, substituindo o $USER pelo nome do usuário. Em nosso caso utilizaremos o nome erad ``adduser erad``, digite a senha desejada e confirme a criação do mesmo. Agora utilize o comando ``visudo`` para delegar permissões ao usuário. Dentro do arquivo que será aberto, adicione uma entrada no item **# User privilege specification** linha 20. A primeira entrada será do usuaŕio root. Basta clonar essa linha e substituir o nome do usuário, pelo criado recentemente. Em nosso caso, esta entrada seria ``erad    ALL=(ALL:ALL) ALL``.
 
 ## Adicionar os repositórios do Opennebula
 
@@ -46,8 +46,39 @@ Este passo é necessário para desabilitar uma funcionalidade nova do OpenNebula
 
 Por exemplo, o parâmetro AUTH_DRIVER usualmente é mostrado como "core" e parâmetro "ENABLED" indica "Yes" evidenciando que o usuário está habilitado, autorizado e autenticado. Fique atento que caso tenha ocorrido algo errado o comando acima retorne algum "Failed", sendo necessário um debugging.
 
+Caso a instalação tenha sido bem sucedida, podemos fazer login na interface Web no OpenNebula, conhecida como Sunstone. Ela utiliza o endereço IP da máquina Front-end + porta 9869. Vale prestar atenção se essa porta não esta bloqueada. O usuário administrador é o oneadmin e a senha deste é encontrada em ``/var/lib/one/.one/one_auth`` no host Front-end (pode ser modificaficada editando o mesmo arquivo e reiniciando o sistema).
+
+# Instalação do OpenNebula Node LXC
+
+## Configurar o(s) Hosts que serão os nodos da nuvem
+
+Primeiro devemos **atualizar o sistema com usuário root:** ``apt update -y && apt upgrade -y`` e instalar alguns pacotes ``apt-get -y install gnupg wget apt-transport-https vim``
+
+É necessário modificar o hostname e a lista de hosts. Para isso, modifique o arquivo em ``/etc/hostname`` e em ``/etc/hosts``. No primeiro adicione o nome do host. No segundo arquivo adicione o ip (para verificar o ip do host use o comando ``ip a``) e o nome dado ao host na segunda linha. Agora que temos ambos front-end e hosts com seus devidos nomes, é necessário que todos possuam seus nomes nos arquivos hosts. Após realizar ambas as alterações reinicia a máquina para aplicá-las (``reboot``).
+
+Adicione um usuário com permissões de root. Para isso utilize o comando adduser $USER, substituindo o $USER pelo nome do usuário. Em nosso caso utilizaremos o nome erad ``adduser erad``, digite a senha desejada e confirme a criação do mesmo. Agora utilize o comando ``visudo`` para delegar permissões ao usuário. Dentro do arquivo que será aberto, adicione uma entrada no item **# User privilege specification** linha 20. A primeira entrada será do usuaŕio root. Basta clonar essa linha e substituir o nome do usuário, pelo criado recentemente. Em nosso caso, esta entrada seria ``erad    ALL=(ALL:ALL) ALL``.
+
+## Adicionar os repositórios do Opennebula
+
+Ainda utilizando o usuário root, adicione a chave GPG de assinatura do repositório opennebula usando o comando ``wget -q -O- https://downloads.opennebula.io/repo/repo.key | apt-key add -``
+
+Agora adicione o repositório: **este comando é valido especificamente para o sistema Ubuntu 20.04 - OpenNebula Versão Comunitária:** ``echo "deb https://downloads.opennebula.io/repo/6.0/Ubuntu/20.04 stable opennebula" > /etc/apt/sources.list.d/opennebula.list``
+
+Atualize o apt: ``apt update``
 
 
+
+Para adicionar nodos no Front-end, primeiramente devemos instalar os serviços para hosts.
+
+ 1 Passo. Adicionar os repositórios do Opennebula
+**Executar como sudo :** ``sudo wget -q -O- https://downloads.opennebula.io/repo/repo.key | apt-key add -``
+
+**Ubuntu 20.04 - OpenNebula Versão Comunitária:** ``sudo echo "deb https://downloads.opennebula.io/repo/5.12/Ubuntu/20.04 stable opennebula" > /etc/apt/sources.list.d/opennebula.list``
+
+**Atualizar:** ``sudo apt-get update``
+
+## 2 Passo. Instalar o Software do OpenNebula
+**Executar:** ``sudo apt-get install opennebula-node``, ``sudo service libvirt-bin restart``
 
 
 
@@ -129,16 +160,5 @@ Conferir se os nodos suportam virtualização?
 O que mais precisa ser feito?
 
 
-# Instalação do OpenNebula Node KVM
-Para adicionar nodos no Front-end, primeiramente devemos instalar os serviços para adicionar o nodo. A seguir será descrito como esse processo foi feito. Todo o passo-a-passo seguiu a documentação criada pelo time de desenvolvimento do OpenNebula, disponível [aqui](https://docs.opennebula.io/5.12/deployment/node_installation/kvm_node_installation.html).
 
- 1 Passo. Adicionar os repositórios do Opennebula
-**Executar como sudo :** ``sudo wget -q -O- https://downloads.opennebula.io/repo/repo.key | apt-key add -``
-
-**Ubuntu 20.04 - OpenNebula Versão Comunitária:** ``sudo echo "deb https://downloads.opennebula.io/repo/5.12/Ubuntu/20.04 stable opennebula" > /etc/apt/sources.list.d/opennebula.list``
-
-**Atualizar:** ``sudo apt-get update``
-
-## 2 Passo. Instalar o Software do OpenNebula
-**Executar:** ``sudo apt-get install opennebula-node``, ``sudo service libvirt-bin restart``
 
