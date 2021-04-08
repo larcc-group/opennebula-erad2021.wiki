@@ -50,13 +50,41 @@ Caso a instalação tenha sido bem sucedida, podemos fazer login na interface We
 
 # Instalação do OpenNebula Node LXC
 
-## Configurar o(s) Hosts que serão os nodos da nuvem
+## Configurar o(s) Hosts que serão usados como nodos da nuvem
 
 Primeiro devemos **atualizar o sistema com usuário root:** ``apt update -y && apt upgrade -y`` e instalar alguns pacotes ``apt-get -y install gnupg wget apt-transport-https vim``
 
-É necessário modificar o hostname e a lista de hosts. Para isso, modifique o arquivo em ``/etc/hostname`` e em ``/etc/hosts``. No primeiro adicione o nome do host. No segundo arquivo adicione o ip (para verificar o ip do host use o comando ``ip a``) e o nome dado ao host na segunda linha. Agora que temos ambos front-end e hosts com seus devidos nomes, é necessário que todos possuam seus nomes nos arquivos hosts. Após realizar ambas as alterações reinicia a máquina para aplicá-las (``reboot``).
+É necessário modificar o hostname e a lista de hosts. Para isso, modifique o arquivo em ``/etc/hostname`` e em ``/etc/hosts``. No primeiro adicione o nome do host. No segundo arquivo adicione o ip (para verificar o ip do host use o comando ``ip a``) e o nome dado ao host na segunda linha. Agora que temos ambos front-end e hosts com seus devidos nomes, é necessário que todos possuam seus nomes nos arquivos hosts. 
 
 Adicione um usuário com permissões de root. Para isso utilize o comando adduser $USER, substituindo o $USER pelo nome do usuário. Em nosso caso utilizaremos o nome erad ``adduser erad``, digite a senha desejada e confirme a criação do mesmo. Agora utilize o comando ``visudo`` para delegar permissões ao usuário. Dentro do arquivo que será aberto, adicione uma entrada no item **# User privilege specification** linha 20. A primeira entrada será do usuaŕio root. Basta clonar essa linha e substituir o nome do usuário, pelo criado recentemente. Em nosso caso, esta entrada seria ``erad    ALL=(ALL:ALL) ALL``.
+
+Tambem é necessário configurar um ponte Linux (bridge) na rede dos nodos. Posteriormente, ao definir a rede no OpenNebula, você especificará o nome desta ponte e o OpenNebula saberá que deve conectar a VM a esta ponte, dando-lhe assim conectividade com o dispositivo físico da rede conectado à ponte.
+
+Para isso crie um arquivo yaml com o seguinte comando: ``sudo touch /etc/netplan/rede.yaml``. Dentro deste arquivo define-se os endereços IP e argumentos da rede, sendo estes individuais para cada máquina. Em nosso caso, a interface física presente é a ``eth0`` e sobre esta criaremos a bridge. Abaixo adicionaremos o conteúdo do arquivo de rede comentado.
+
+``
+network:
+  ethernets:
+          eth0:
+                  dhcp4: false
+                  dhcp6: false
+  bridges:
+          br0:
+                interfaces: [eth0]
+                dhcp4: false
+                addresses:
+                - 192.168.20.182/24
+                gateway4: 192.168.20.1
+                nameservers:
+                        addresses:
+                        - 8.8.8.8
+  version: 2
+``
+
+
+
+
+Após realizar ambas as alterações reinicia a máquina para aplicá-las (``reboot``).
 
 ## Adicionar os repositórios do Opennebula
 
@@ -67,18 +95,9 @@ Agora adicione o repositório: **este comando é valido especificamente para o s
 Atualize o apt: ``apt update``
 
 
+## Instalar o Software do OpenNebula Node
 
-Para adicionar nodos no Front-end, primeiramente devemos instalar os serviços para hosts.
-
- 1 Passo. Adicionar os repositórios do Opennebula
-**Executar como sudo :** ``sudo wget -q -O- https://downloads.opennebula.io/repo/repo.key | apt-key add -``
-
-**Ubuntu 20.04 - OpenNebula Versão Comunitária:** ``sudo echo "deb https://downloads.opennebula.io/repo/5.12/Ubuntu/20.04 stable opennebula" > /etc/apt/sources.list.d/opennebula.list``
-
-**Atualizar:** ``sudo apt-get update``
-
-## 2 Passo. Instalar o Software do OpenNebula
-**Executar:** ``sudo apt-get install opennebula-node``, ``sudo service libvirt-bin restart``
+Para realizar esta instalação podemos usuar o usuário criado (para realizar login nele, basta digitar su $USER, em nosso caso ``su erad``), e o comando.``sudo apt-get -y install opennebula-node-lxc``
 
 
 
