@@ -6,21 +6,27 @@ Esta é a página para documentação do minicurso ERAD 2021 com o passo-a-passo
 # Instalação do OpenNebula Front-end
 Nesta sessão será descrito como é realizada a instalação e configuração do OpenNebula. Todo o passo-a-passo seguiu a documentação criada pelo time de desenvolvimento do OpenNebula, disponível [aqui](https://docs.opennebula.io/6.0/installation_and_configuration/frontend_installation/install.html).
 
-## 1 Passo. Adicionar os repositórios do Opennebula
+## Configurar o Host Front-end
 
 Primeiro devemos **atualizar o sistema com usuário root:** ``apt update -y && apt upgrade -y`` e instalar alguns pacotes ``apt-get -y install gnupg wget apt-transport-https vim``
 
+É necessário modificar o hostname e a lista de hosts. Para isso, modifique o arquivo em ``/etc/hostname`` e em ``/etc/hosts``. No primeiro adicione o nome do host (em nosso caso usamos o nome erad-front). No segundo arquivo adicione o ip (para verificar o ip do host use o comando ``ip a``) e o nome dado ao host na segunda linha. Após realizar ambas as alterações reinicia a máquina para aplicá-las (``reboot``).
 
-Após,adicione a chave GPG de assinatura do repositório **executar o comando com usuário root:** ``wget -q -O- https://downloads.opennebula.io/repo/repo.key | apt-key add -``
+Adicione um usuário com permissões de root. Para isso utilize o comando adduser $USER, substituindo o $USER pelo nome do usuário. Em nosso caso utilizaremos o nome erad ``adduser erad``, digite a senha desejada e confirme a criação do mesmo. Agora utilize o comando ``visudo`` para delegar permissões ao usuário. Dentro do arquivo que será aberto, adicione uma entrada no item **# User privilege specification** linha 20. A primeira entrada será do usuaŕio root. Basta clonar essa linha e substituir o nome do usuário, pelo criado recentemente. Em nosso caso, esta entrada seria ``erad ALL=(ALL:ALL) ALL``.
 
-Adicione o repositório: **este comando é valido para o sistema Ubuntu 20.04 - OpenNebula Versão Comunitária:** ``echo "deb https://downloads.opennebula.io/repo/6.0/Ubuntu/20.04 stable opennebula" > /etc/apt/sources.list.d/opennebula.list``
+## Adicionar os repositórios do Opennebula
+
+Ainda utilizando o usuário root, adicione a chave GPG de assinatura do repositório opennebula usando o comando ``wget -q -O- https://downloads.opennebula.io/repo/repo.key | apt-key add -``
+
+Agora adicione o repositório: **este comando é valido especificamente para o sistema Ubuntu 20.04 - OpenNebula Versão Comunitária:** ``echo "deb https://downloads.opennebula.io/repo/6.0/Ubuntu/20.04 stable opennebula" > /etc/apt/sources.list.d/opennebula.list``
 
 Atualize o apt: ``apt update``
 
-## 2 Passo. Instalar o Software do OpenNebula
-**Executar como root:** ``apt-get -y install opennebula opennebula-sunstone opennebula-fireedge opennebula-gate opennebula-flow opennebula-provision``
+## Instalar o Software do OpenNebula
 
-Modificar o arquivo ``/etc/one/sunstone-server.conf``, comentando as duas ultimas linhas do arquivo.
+Para realizar a instalação podemos usuar o usuário criado (para realizar login nele, basta digitar su $USER, em nosso caso ``su erad``), com o comando.``sudo apt-get -y install opennebula opennebula-sunstone opennebula-fireedge opennebula-gate opennebula-flow opennebula-provision``
+
+Modificar o arquivo ``sudo vim /etc/one/sunstone-server.conf``, comentando as duas ultimas linhas do arquivo (para comentar basta adicionar o # na frente da linha).
 
 ``#:private_fireedge_endpoint: http://localhost:2616``
 
@@ -28,17 +34,22 @@ Modificar o arquivo ``/etc/one/sunstone-server.conf``, comentando as duas ultima
 
 Este passo é necessário para desabilitar uma funcionalidade nova do OpenNebula, conhecida como FireEdge, que esta fora do escopo deste minicurso.
 
-## 4 Passo. Iniciar o OpenNebula e seus serviço
-**Inicializar serviços OpenNebula:** ``systemctl start opennebula opennebula-sunstone opennebula-fireedge opennebula-gate opennebula-flow``
+## Iniciar o OpenNebula e seus serviço
+**Inicializar serviços OpenNebula:** ``sudo systemctl start opennebula opennebula-sunstone opennebula-fireedge opennebula-gate opennebula-flow``
 
-**Iniciar automaticamente os serviços em cada inicialização:** ``systemctl enable opennebula opennebula-sunstone opennebula-fireedge opennebula-gate opennebula-flow``
+**Iniciar automaticamente os serviços em cada inicialização:** ``sudo systemctl enable opennebula opennebula-sunstone opennebula-fireedge opennebula-gate opennebula-flow``
 
-## 5 Passo. Verificar a Instalação
+## Verificar a Instalação
 **Mude para o usuário oneadmin:** ``sudo su oneadmin``
 
 **Checar a instalação como user oneadmin:** ``oneuser show``
 
 Por exemplo, o parâmetro AUTH_DRIVER usualmente é mostrado como "core" e parâmetro "ENABLED" indica "Yes" evidenciando que o usuário está habilitado, autorizado e autenticado. Fique atento que caso tenha ocorrido algo errado o comando acima retorne algum "Failed", sendo necessário um debugging.
+
+
+
+
+
 
 ## 6 Passo. Configurar SSH sem senha
 Quando o OpenNebula Front-end foi instalado, ele criou uma chave privada e o usuário oneadmin. É necessário logar no Front-end e usar o usuário oneadmin.
