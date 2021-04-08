@@ -8,22 +8,29 @@ Nesta sessão será descrito como é realizada a instalação e configuração d
 
 ## 1 Passo. Adicionar os repositórios do Opennebula
 
-Primeiro devemos **atualizar o sistema com usuário root:** ``apt update -y && apt upgrade -y`` e instalar alguns pacotes ``apt-get -y install gnupg wget apt-transport-https``
+Primeiro devemos **atualizar o sistema com usuário root:** ``apt update -y && apt upgrade -y`` e instalar alguns pacotes ``apt-get -y install gnupg wget apt-transport-https vim``
 
 
 Após,adicione a chave GPG de assinatura do repositório **executar o comando com usuário root:** ``wget -q -O- https://downloads.opennebula.io/repo/repo.key | apt-key add -``
 
-Adicione o repositório: **Este comando é valido para o sistema Ubuntu 20.04 - OpenNebula Versão Comunitária:** ``echo "deb https://downloads.opennebula.io/repo/6.0/Ubuntu/20.04 stable opennebula" > /etc/apt/sources.list.d/opennebula.list``
+Adicione o repositório: **este comando é valido para o sistema Ubuntu 20.04 - OpenNebula Versão Comunitária:** ``echo "deb https://downloads.opennebula.io/repo/6.0/Ubuntu/20.04 stable opennebula" > /etc/apt/sources.list.d/opennebula.list``
 
 Atualize o apt: ``apt update``
 
 ## 2 Passo. Instalar o Software do OpenNebula
 **Executar como root:** ``apt-get -y install opennebula opennebula-sunstone opennebula-fireedge opennebula-gate opennebula-flow opennebula-provision``
 
-## 4 Passo. Iniciar o OpenNebula
-**Serviço OpenNebula:** ``sudo systemctl start opennebula``
+Modificar o arquivo ``/etc/one/sunstone-server.conf``, comentando as duas ultimas linhas do arquivo.
 
-**Serviço Sunstone (Interface Web) :** ``sudo systemctl start opennebula-sunstone``
+``#:private_fireedge_endpoint: http://localhost:2616``
+``#:public_fireedge_endpoint: http://localhost:2616``
+
+Este passo é necessário para desabilitar uma funcionalidade nova do OpenNebula, conhecida como FireEdge, que esta fora do escopo deste minicurso.
+
+## 4 Passo. Iniciar o OpenNebula e seus serviço
+**Inicializar serviços OpenNebula:** ``systemctl start opennebula opennebula-sunstone opennebula-fireedge opennebula-gate opennebula-flow``
+
+**Iniciar automaticamente os serviços em cada inicialização:** ``systemctl enable opennebula opennebula-sunstone opennebula-fireedge opennebula-gate opennebula-flow``
 
 ## 5 Passo. Verificar a Instalação
 **Mude para o usuário oneadmin:** ``sudo su oneadmin``
