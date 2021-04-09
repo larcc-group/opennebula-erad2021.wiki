@@ -106,11 +106,15 @@ Caso o status apareça como err, verifique o log em ``/var/log/one/oned.log`` do
 
 Para que haja conexão do Front-end OpenNebula para com os nodos adicionados, assim como das VMs criadas para com a Internet, é necessário que haja uma rede virtual criada. Nesta etapa, é crucial que bridges Linux tenham sido configuradas previamente nos nodos, desta forma as VMs que serão hospedadas nos nodos receberam um IP da rede configurada. Para criar a rede deve-se realizar o login no OpenNebula Sunstone, e na barra esquerda ir em Networks -> Virtual Networks. Clicar no botão verde + e ir em Create.
 ![rede1](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede_virtual.png)
+Na tela a seguir (aba General) deve-se completar o nome da rede virtual desejado (circulado em vermelho).
 ![rede2](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede1.png)
+Na aba Conf deve-se digitar o nome da bridge criada. Em nosso caso é br0.
 ![rede3](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede2.png)
+Na aba Address deve-se adicionar o endereço inicial a ser disponibilizado para as VMs e a quantidade de endereços.
 ![rede4](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede3.png)
+Por fim, na aba Context deve-se adicionar o endereço IP, máscara de rede, gateway e DNS.
 ![rede4](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede4.png)
-
+Após esta configuração deve-se aplica-la clicando no botão em verde Create e a rede virtual estará criada.
 
 ## Baixar Templates
 
