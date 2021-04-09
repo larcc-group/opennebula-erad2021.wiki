@@ -48,7 +48,7 @@ Por exemplo, o parâmetro AUTH_DRIVER usualmente é mostrado como "core" e parâ
 
 Caso a instalação tenha sido bem sucedida, podemos fazer login na interface Web no OpenNebula, conhecida como Sunstone. Ela utiliza o endereço IP da máquina Front-end + porta 9869. Vale prestar atenção se essa porta não esta bloqueada. O usuário administrador é o oneadmin e a senha deste é encontrada em ``/var/lib/one/.one/one_auth`` no host Front-end (pode ser modificaficada editando o mesmo arquivo e reiniciando o sistema).
 
-## Criar Usuário
+## Criar Usuário no OpenNebula
 Para criar um usuário no OpenNebula, basta acessar o Sunstone, ir em System -> Users. Ali deve-se clicar no ícone verde + e completar as informações com o nome do usuário e senha. Como exemplo criamos o usuário eradm, visto na imagem abaixo. 
 ![user](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/user1.png)
 Ainda, quando clicamos no usuario criado podemos fazer uma série de configuração importantes, como estabelecer cotas para utilização dos recursos computacionais e adicionar um chave publica para acesso seguro e exclusivo as VMs criadas por este usuário.
@@ -71,6 +71,13 @@ A utilização de templates é uma das principais features da utilização do Op
 ![template1](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/template1.png)
 Após deve-se adicionar o nome da template e selecionar em qual datastore esta será armazenada. Por fim, deve clicar no botão verde Download.
 ![template2](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/template2.png)
+
+Uma vez que a template foi baixada, vamos dar permissão para o usuario previamente configurado utilizá-la. Para isso, vamos em Templates - VMs, clicamos sob a template e adicionamos as permissões como na imagem abaixo.
+![tem](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/template.png)
+Além disso, tambem precisamos dar permissão ao disco desta template. Para isso, vamos em Storage - Images e clicamos sob a template. A confgiuração em si é identica a realizada anterior e pode ser vista na imagem abaixo.
+![temp2](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/template3.png)
+
+Agora o usuário já poderá criar suas VMs apartir dessa template.
 
 # Instalação do OpenNebula Node LXC
 
@@ -124,8 +131,14 @@ Por fim, verifique se a máquina adicionada aparece com o status ON. Isso deve a
 
 Caso o status apareça como err, verifique o log em ``/var/log/one/oned.log`` do front-end. Provavelmente o problema esta relacionado ao SSH.
 
-
 # Criar VMs
+A criação de VMs pode ser feito por ambos usuários administradores ou comuns. Aqui usaremos um usuário comum para demonstrar essa etapa. Para isso logamos no Sunstone com o usuário erad.
+![vm1](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/vm1.png)
+Após vamos na aba VMs (circulado em vermelho)
+![vm2](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/vm2.png)
+Por fim completamos as informações com o nome das VMs e a quantidade de recursos computacionais.
+![vm3](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/vm3.png)
+Após poucos minutos teremos a VM pronto para acesso.
 
 ## Experimentação com programas paralelos
 
