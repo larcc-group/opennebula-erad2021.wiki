@@ -48,6 +48,30 @@ Por exemplo, o parâmetro AUTH_DRIVER usualmente é mostrado como "core" e parâ
 
 Caso a instalação tenha sido bem sucedida, podemos fazer login na interface Web no OpenNebula, conhecida como Sunstone. Ela utiliza o endereço IP da máquina Front-end + porta 9869. Vale prestar atenção se essa porta não esta bloqueada. O usuário administrador é o oneadmin e a senha deste é encontrada em ``/var/lib/one/.one/one_auth`` no host Front-end (pode ser modificaficada editando o mesmo arquivo e reiniciando o sistema).
 
+## Criar Usuário
+Para criar um usuário no OpenNebula, basta acessar o Sunstone, ir em System -> Users. Ali deve-se clicar no ícone verde + e completar as informações com o nome do usuário e senha. Como exemplo criamos o usuário eradm, visto na imagem abaixo. 
+![user](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/user1.png)
+Ainda, quando clicamos no usuario criado podemos fazer uma série de configuração importantes, como estabelecer cotas para utilização dos recursos computacionais e adicionar um chave publica para acesso seguro e exclusivo as VMs criadas por este usuário.
+
+## Criar uma rede virtual
+Para que haja conexão do Front-end OpenNebula para com os nodos adicionados, assim como das VMs criadas para com a Internet, é necessário que haja uma rede virtual criada. Nesta etapa, é crucial que bridges Linux tenham sido configuradas previamente nos nodos, desta forma as VMs que serão hospedadas nos nodos receberam um IP da rede configurada. Para criar a rede deve-se realizar o login no OpenNebula Sunstone, e na barra esquerda ir em Networks -> Virtual Networks. Clicar no botão verde + e ir em Create.
+![rede1](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede_virtual.png)
+Na tela a seguir (aba General) deve-se completar o nome da rede virtual desejado (circulado em vermelho).
+![rede2](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede1.png)
+Na aba Conf deve-se digitar o nome da bridge criada. Em nosso caso é br0.
+![rede3](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede2.png)
+Na aba Address deve-se adicionar o endereço inicial a ser disponibilizado para as VMs e a quantidade de endereços.
+![rede4](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede3.png)
+Por fim, na aba Context deve-se adicionar o endereço IP, máscara de rede, gateway e DNS.
+![rede4](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede4.png)
+Após esta configuração deve-se aplica-la clicando no botão em verde Create e a rede virtual estará criada.
+
+## Baixar Templates
+A utilização de templates é uma das principais features da utilização do OpenNebula. Com ela você consegue criar máquinas virtuais já configuradas em poucos minutos. Além disso, o OpenNebula possua um "Marketplace" com templates de SOs para varios virtualizadores já prontas que podem ser usadas como base. Para realizar o download de templates é necessário ir em Storage -> Apps na barra lateral esquerda. Ali pode-se selecionar a template para download e clicar no botão de importar para a datastore, como na imagem abaixo.
+![template1](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/template1.png)
+Após deve-se adicionar o nome da template e selecionar em qual datastore esta será armazenada. Por fim, deve clicar no botão verde Download.
+![template2](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/template2.png)
+
 # Instalação do OpenNebula Node LXC
 
 ## Configurar o(s) Hosts que serão usados como nodos da nuvem
@@ -102,25 +126,6 @@ Por fim, verifique se a máquina adicionada aparece com o status ON. Isso deve a
 
 Caso o status apareça como err, verifique o log em ``/var/log/one/oned.log`` do front-end. Provavelmente o problema esta relacionado ao SSH.
 
-## Criar uma rede virtual
-
-Para que haja conexão do Front-end OpenNebula para com os nodos adicionados, assim como das VMs criadas para com a Internet, é necessário que haja uma rede virtual criada. Nesta etapa, é crucial que bridges Linux tenham sido configuradas previamente nos nodos, desta forma as VMs que serão hospedadas nos nodos receberam um IP da rede configurada. Para criar a rede deve-se realizar o login no OpenNebula Sunstone, e na barra esquerda ir em Networks -> Virtual Networks. Clicar no botão verde + e ir em Create.
-![rede1](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede_virtual.png)
-Na tela a seguir (aba General) deve-se completar o nome da rede virtual desejado (circulado em vermelho).
-![rede2](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede1.png)
-Na aba Conf deve-se digitar o nome da bridge criada. Em nosso caso é br0.
-![rede3](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede2.png)
-Na aba Address deve-se adicionar o endereço inicial a ser disponibilizado para as VMs e a quantidade de endereços.
-![rede4](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede3.png)
-Por fim, na aba Context deve-se adicionar o endereço IP, máscara de rede, gateway e DNS.
-![rede4](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede4.png)
-Após esta configuração deve-se aplica-la clicando no botão em verde Create e a rede virtual estará criada.
-
-## Baixar Templates
-A utilização de templates é uma das principais features da utilização do OpenNebula. Com ela você consegue criar máquinas virtuais já configuradas em poucos minutos. Além disso, o OpenNebula possua um "Marketplace" com templates de SOs para varios virtualizadores já prontas que podem ser usadas como base. Para realizar o download de templates é necessário ir em Storage -> Apps na barra lateral esquerda. Ali pode-se selecionar a template para download e clicar no botão de importar para a datastore, como na imagem abaixo.
-![template1](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/template1.png)
-Após deve-se adicionar o nome da template e selecionar em qual datastore esta será armazenada. Por fim, deve clicar no botão verde Download.
-![template2](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/template2.png)
 
 # Criar VMs
 
