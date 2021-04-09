@@ -175,9 +175,9 @@ O arquivo da suíte descreve osbenchmarkse tamanhos de execução (definidos em 
 
 ``for bench in bt cg ep ft is lu mg sp; do``
 
-   `` for size in A; do``
+   ``for size in A; do``
 
-     ``   echo "$bench    $size" >> config/suite.def;``
+     ``echo "$bench    $size" >> config/suite.def;``
 
     ``done;``
 
