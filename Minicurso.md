@@ -182,3 +182,33 @@ O arquivo da suíte descreve osbenchmarkse tamanhos de execução (definidos em 
 ``done;``
 
 ``done``
+
+Agora realizamos a compilação dos programas, utilizando o comando:
+
+``make suite``
+
+Agora podemos criar uma template da instância. Para criar, primeiro precisamos nos logar na interface web do OpenNebula, clicar na representação da VM e desligá-la.  Após ir no ícone de salvar em verde e aguardar o processo terminar.
+
+Por fim, podemos religar a instância normalmente, clicando no ícone “Play” e criar uma nova VM pré-configurada usando a template. Para realizara criação da VM, deve-se utilizar o processo já descrito no inicio deste documento e selecionar o nome da template salva. Com a nova VM criada, precisamos apenas modificar o nome desta no arquivo hostname para inst2, e adicionamos o IP e hostname no arquivo hosts. É necessário reiniciar a VM.
+
+``vim /etc/hostname``
+
+``vim /etc/hosts``
+
+Ainda, na primeira VM configurada, também é necessário adicionar o IP e hostname no arquivo hosts da VM criada a partir da template.
+
+``vim /etc/hosts``
+
+Agora, é necessário realizar o primeiro acesso entre as VMs e após esse acesso, esse processo será realizado sem senha. Assim, através da utilização da template para criar a segunda VM (poderiam ser N VMs), criou-se um ambiente computacional totalmente funcional em menos de 5 minutos. Pode-se então executar uma aplicação usando o seguinte comando:
+
+``mpiexec -np 4 --host inst1,inst1,inst2,inst2 NPB3.4.1/NPB3.4-MPI/bin/ft.A.x``
+
+Desta forma, estamos executando a aplicação FT classe A com 4 processos lo-calizados 2 em cada instância.  Ainda poderíamos fazer essa delimitação do numero deprocessos usando um arquivo:
+
+``echo "inst1 slots=2" > hostsmpi``
+
+``echo "ints2 slots=2" >> hostsmpi``
+
+Assim, podemos modificar o comando de execução para:
+
+``mpiexec -np 4 --machinefile hostsmpi NPB3.4.1/NPB3.4-MPI/bin/ft.A.x``
