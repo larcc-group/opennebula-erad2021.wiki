@@ -88,7 +88,7 @@ Para adicionar um nodo ao OpenNebula é necessário realizar o login no Sunstone
 
 ``cat ~/.one/one_auth``
 
-Após, no lado esquerdo ir em Infrastructure > Hosts. Clicar no botao de +.
+Após, no lado esquerdo ir em Infrastructure > Hosts. Clicar no botão verde +.
 
 ![Cloud_1](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/cloud_1.png)
 
@@ -102,16 +102,18 @@ Por fim, verifique se a máquina adicionada aparece com o status ON. Isso deve a
 
 Caso o status apareça como err, verifique o log em ``/var/log/one/oned.log`` do front-end. Provavelmente o problema esta relacionado ao SSH.
 
-# Criar uma rede
+## Criar uma rede virtual
 
-# Baixar Templates
+Para que haja conexão do Front-end OpenNebula para com os nodos adicionados, assim como das VMs criadas para com a Internet, é necessário que haja uma rede virtual criada. Nesta etapa, é crucial que bridges Linux tenham sido configuradas previamente nos nodos, desta forma as VMs que serão hospedadas nos nodos receberam um IP da rede configurada. Para criar a rede deve-se realizar o login no OpenNebula Sunstone, e na barra esquerda ir em Networks -> Virtual Networks. Clicar no botão verde + e ir em Create.
+![rede1](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede_virtual.png)
+![rede2](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede1.png)
+![rede3](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede2.png)
+![rede4](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede3.png)
+![rede4](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede4.png)
 
 
+## Baixar Templates
 
-Atualizações?
-Bridges Linux?
-Conferir se os nodos suportam virtualização?
-O que mais precisa ser feito?
 
 
 
