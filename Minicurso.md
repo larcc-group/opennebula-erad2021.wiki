@@ -143,7 +143,7 @@ Após poucos minutos teremos a VM pronto para acesso.
 ## Experimentação com programas paralelos
 Uma vez criada uma VMs, vamos realizar uma experimentação usando programas paralelos com MPI. Para isso, vamos:
 
-**Atualizar o sistema:** ``apt update -y apt upgrade -y
+**Atualizar o sistema:** ``apt update -y apt upgrade -y``
 
 **Instalar alguns pacotes:** ``apt install make gfortran openmpi-bin libopenmpi-dev g++ openssh-server vim -y``
 
@@ -156,3 +156,25 @@ Uma vez criada uma VMs, vamos realizar uma experimentação usando programas par
 **Criar uma chave RSA:** ``ssh-keygen -t rsa``
 
 **Liberar o acesso SSH para a VM:** ``cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys``
+
+Apenas no primeiro acesso será necessário aceitar a conexão, a partir da próximavez, ela será feita de forma automática e sem senha. Agora vamos realizar o download dobenchmarkNAS, logo após a de-compressão, sendo feita da seguinte maneira:
+
+``cd $HOME; wget https://www.nas.nasa.gov/assets/npb/NPB3.4.1.tar.gz; tar -zxvf NPB3.4.1.tar.gz; cd NPB3.4.1/NPB3.4-MPI/``
+
+Os benchmarks serão compilados usando um arquivo de configuração do compilador e outro da suíte, ambos localizados no diretório config. Por primeiro realizaremos a copia dos arquivos de configuração.
+
+``cp config/make.def.template config/make.def``
+
+``cp config/suite.def.template config/suite.def``
+
+Após realizaremos uma alterações no arquivo de compilação, sendo a troca docompilador Fortran para mpifort. Para realizar essas alteração  utilize o comando abaixo:
+
+``sed -i "s/MPIFC = mpif90/MPIFC = mpifort/g" config/make.def``
+
+O arquivo da suíte descreve osbenchmarkse tamanhos de execução (definidos em letras). Por padrão todos os programas estão listados para serem compilados com a classeS, mas iremos modificá-los para uma classe com maior entrada de dados.  Para realizar isso, execute os comandos a seguir que realizam a inserção das aplicações junto com aclasse A no arquivo suite.def.
+
+``for bench in bt cg ep ft is lu mg sp; do``
+   `` for size in A; do``
+     ``   echo "$bench    $size" >> config/suite.def;``
+    ``done;``
+``done``
