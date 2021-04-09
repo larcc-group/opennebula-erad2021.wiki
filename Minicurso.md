@@ -80,55 +80,11 @@ Atualize o apt: ``apt update``
 
 Para realizar esta instalação podemos usuar o usuário criado (para realizar login nele, basta digitar su $USER, em nosso caso ``su erad``), e o comando.``sudo apt-get -y install opennebula-node-lxc``
 
-## 6 Passo. Configurar SSH sem senha
-Quando o OpenNebula Front-end foi instalado, ele criou uma chave privada e o usuário oneadmin. É necessário logar no Front-end e usar o usuário oneadmin.
-
-**Executar como usuário root:** ``sudo su oneadmin``
-
-Uma vez logado no usuário oneadmin, entrar na pasta onde está a chave SSH:
-
-``cd ~/.ssh/``
-
-Nesta pasta encontra-se as chaves privada (id.rsa) e pública (id.rsa.pub) e o documento com as chaves já autorizadas (authorized_keys). Caso este último ainda não tenha sido criado, crie-o.
-
-``touch authorized_keys``
-
-Vale lembrar que os nomes dos nodos nos pŕoximos comandos devem ser substituidos pelos nomes dos nodos aos quais se deseja adicionar. Crie a pasta known_hosts executando o seguinte comando:
-
-``ssh-keyscan sunstone nodo1 nodo2 nodoN >> /var/lib/one/.ssh/known_hosts``
-
-Agora será necessário distribuir a chave pública (id.rsa.pub) e o arquivo known_hosts. É necessário estar logado com o usuário oneadmin:
-
-``ssh-copy-id -i /var/lib/one/.ssh/id_rsa.pub nodo1``
-
-``ssh-copy-id -i /var/lib/one/.ssh/id_rsa.pub nodo2``
-
-``ssh-copy-id -i /var/lib/one/.ssh/id_rsa.pub nodoN``
-
-``scp -p /var/lib/one/.ssh/known_hosts nodo1:/var/lib/one/.ssh/``
-
-``scp -p /var/lib/one/.ssh/known_hosts nodo2:/var/lib/one/.ssh/``
-
-``scp -p /var/lib/one/.ssh/known_hosts nodoN:/var/lib/one/.ssh/``
-
-Valide se as conexões SSH estão funcionando. Para isso execute apartir do host Front-end:
-
-``ssh nodoN``
-
-Depois teste a conexão SSH com os nodos apartir do Front-end:
-
-``ssh Nodo1``
-
-``ssh Nodo2``
-
-``ssh NodoN``
-
-Lembre-se que a conexão entre os nodos e para com o Front-end deve acontecer no usuário oneadmin sem senha. Desta forma quando as VMs foram criadas o OpenNebula conseguirá copiar as VMs atravez do SSH para os nodos.
 
 
-## 7 Passo. Adicionar o Nodo ao OpenNebula
+## Adicionar o Nodo ao OpenNebula
 
-Para adicionar um nodo ao OpenNebula é necessário realizar o login no Sunstone (interface Web OpenNebula). [Aqui](https://docs.opennebula.io/5.12/deployment/node_installation/kvm_node_installation.html#step-7-adding-a-host-to-opennebula) encontra-se o manual de instalção e configuração do OpenNebula para adicionar nodos, podendo ser seguido para adicionar todos os futuros servidores. O usuário é oneadmin e a senha foi criada durante a instalação do OpenNebula, podendo ser encontrada na máquina front end, logar com o usuário oneadmin e digitar o comando:
+Para adicionar um nodo ao OpenNebula é necessário realizar o login no Sunstone (interface Web OpenNebula). As credenciais são: o usuário oneadmin e a senha foi criada durante a instalação do OpenNebula, podendo ser encontrada na máquina front-end, logar com o usuário oneadmin e digitar o comando:
 
 ``cat ~/.one/one_auth``
 
@@ -136,7 +92,7 @@ Após, no lado esquerdo ir em Infrastructure > Hosts. Clicar no botao de +.
 
 ![Cloud_1](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/cloud_1.png)
 
-Em Type deixe a opção KVM selecionada, e em Hostname adicione o nome da máquina.
+Em Type deixe a opção LXC selecionada, e em Hostname adicione o nome da máquina.
 
 ![Cloud_2](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/cloud_2.png)
 
