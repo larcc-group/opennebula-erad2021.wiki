@@ -111,6 +111,10 @@ Atualize o apt: ``apt update``
 
 Para realizar esta instalação podemos usuar o usuário criado (para realizar login nele, basta digitar su $USER, em nosso caso ``su erad``), e o comando.``sudo apt-get -y install opennebula-node-lxc``
 
+##Configurar SSH sem senha
+AGUARDANDO
+
+
 ## Adicionar o Nodo ao OpenNebula
 
 Para adicionar um nodo ao OpenNebula é necessário realizar o login no Sunstone (interface Web OpenNebula). As credenciais são: o usuário oneadmin e a senha foi criada durante a instalação do OpenNebula, podendo ser encontrada na máquina front-end, logar com o usuário oneadmin e digitar o comando:
