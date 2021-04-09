@@ -141,4 +141,18 @@ Por fim completamos as informações com o nome das VMs e a quantidade de recurs
 Após poucos minutos teremos a VM pronto para acesso.
 
 ## Experimentação com programas paralelos
+Uma vez criada uma VMs, vamos realizar uma experimentação usando programas paralelos com MPI. Para isso, vamos:
 
+**Atualizar o sistema:** ``apt update -y apt upgrade -y
+
+**Instalar alguns pacotes:** ``apt install make gfortran openmpi-bin libopenmpi-dev g++ openssh-server vim -y``
+
+**Editar o hostname:** ``vim /etc/hostname``
+
+**Editar o arquivo hosts:** ``vim /etc/hosts``
+
+**Criar um novo usuário e logar neste:** ``adduser erad`` ``su erad``
+
+**Criar uma chave RSA:** ``ssh-keygen -t rsa``
+
+**Liberar o acesso SSH para a VM:** ``cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys``
