@@ -117,8 +117,9 @@ Por fim, na aba Context deve-se adicionar o endereço IP, máscara de rede, gate
 Após esta configuração deve-se aplica-la clicando no botão em verde Create e a rede virtual estará criada.
 
 ## Baixar Templates
-
-
-
+A utilização de templates é uma das principais features da utilização do OpenNebula. Com ela você consegue criar máquinas virtuais já configuradas em poucos minutos. Além disso, o OpenNebula possua um "Marketplace" com templates de SOs para varios virtualizadores já prontas que podem ser usadas como base. Para realizar o download de templates é necessário ir em Storage -> Apps na barra lateral esquerda. Ali pode-se selecionar a template para download e clicar no botão de importar para a datastore, como na imagem abaixo.
+![template1](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/template1.png)
+Após deve-se adicionar o nome da template e selecionar em qual datastore esta será armazenada. Por fim, deve clicar no botão verde Download.
+![template2](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/template2.png)
 
 
