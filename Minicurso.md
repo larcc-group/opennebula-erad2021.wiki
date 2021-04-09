@@ -177,8 +177,8 @@ O arquivo da suíte descreve osbenchmarkse tamanhos de execução (definidos em 
 
 ``for size in A; do``
 
-echo "$bench    $size" >> config/suite.def;
+``echo "$bench    $size" >> config/suite.def;``
 
-done;
+``done;``
 
 ``done``
