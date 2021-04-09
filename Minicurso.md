@@ -174,7 +174,11 @@ Após realizaremos uma alterações no arquivo de compilação, sendo a troca do
 O arquivo da suíte descreve osbenchmarkse tamanhos de execução (definidos em letras). Por padrão todos os programas estão listados para serem compilados com a classeS, mas iremos modificá-los para uma classe com maior entrada de dados.  Para realizar isso, execute os comandos a seguir que realizam a inserção das aplicações junto com aclasse A no arquivo suite.def.
 
 ``for bench in bt cg ep ft is lu mg sp; do``
+
    `` for size in A; do``
+
      ``   echo "$bench    $size" >> config/suite.def;``
+
     ``done;``
+
 ``done``
