@@ -141,7 +141,7 @@ Por fim completamos as informações com o nome das VMs e a quantidade de recurs
 Após poucos minutos teremos a VM pronto para acesso.
 
 ## Experimentação com programas paralelos
-Uma vez criada uma VMs, vamos realizar uma experimentação usando programas paralelos com MPI. Para isso, vamos:
+Uma vez criada uma VM, vamos realizar uma experimentação usando programas paralelos com MPI. Para isso, vamos:
 
 **Atualizar o sistema:** ``apt update -y apt upgrade -y``
 
@@ -157,7 +157,7 @@ Uma vez criada uma VMs, vamos realizar uma experimentação usando programas par
 
 **Liberar o acesso SSH para a VM:** ``cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys``
 
-Apenas no primeiro acesso será necessário aceitar a conexão, a partir da próximavez, ela será feita de forma automática e sem senha. Agora vamos realizar o download dobenchmarkNAS, logo após a de-compressão, sendo feita da seguinte maneira:
+Apenas no primeiro acesso será necessário aceitar a conexão, a partir da próxima vez, ela será feita de forma automática e sem senha. Agora vamos realizar o download do benchmark NAS, logo após a de-compressão, sendo feita da seguinte maneira:
 
 ``cd $HOME; wget https://www.nas.nasa.gov/assets/npb/NPB3.4.1.tar.gz; tar -zxvf NPB3.4.1.tar.gz; cd NPB3.4.1/NPB3.4-MPI/``
 
@@ -167,11 +167,11 @@ Os benchmarks serão compilados usando um arquivo de configuração do compilado
 
 ``cp config/suite.def.template config/suite.def``
 
-Após realizaremos uma alterações no arquivo de compilação, sendo a troca docompilador Fortran para mpifort. Para realizar essas alteração  utilize o comando abaixo:
+Após realizaremos uma alteração no arquivo de compilação, sendo a troca do compilador Fortran para mpifort. Para realizar essas alteração  utilize o comando abaixo:
 
 ``sed -i "s/MPIFC = mpif90/MPIFC = mpifort/g" config/make.def``
 
-O arquivo da suíte descreve osbenchmarkse tamanhos de execução (definidos em letras). Por padrão todos os programas estão listados para serem compilados com a classeS, mas iremos modificá-los para uma classe com maior entrada de dados.  Para realizar isso, execute os comandos a seguir que realizam a inserção das aplicações junto com aclasse A no arquivo suite.def.
+O arquivo da suíte descreve os benchmarks e tamanhos de execução (definidos em letras). Por padrão todos os programas estão listados para serem compilados com a classe S, mas iremos modificá-los para uma classe com maior entrada de dados. Para realizar isso, execute os comandos a seguir que realizam a inserção das aplicações junto com a classe A no arquivo suite.def.
 
 ``for bench in bt cg ep ft is lu mg sp; do``
 
@@ -187,7 +187,9 @@ Agora realizamos a compilação dos programas, utilizando o comando:
 
 ``make suite``
 
-Agora podemos criar uma template da instância. Para criar, primeiro precisamos nos logar na interface web do OpenNebula, clicar na representação da VM e desligá-la.  Após ir no ícone de salvar em verde e aguardar o processo terminar.
+Podemos criar uma template da instância. Para criar, primeiro precisamos nos logar na interface web do OpenNebula, clicar na representação da VM e desligá-la. Após ir no ícone de salvar em verde (mostrado na imagem abaixo) e aguardar o processo terminar.
+
+![vm](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/vm.png)
 
 Por fim, podemos religar a instância normalmente, clicando no ícone “Play” e criar uma nova VM pré-configurada usando a template. Para realizara criação da VM, deve-se utilizar o processo já descrito no inicio deste documento e selecionar o nome da template salva. Com a nova VM criada, precisamos apenas modificar o nome desta no arquivo hostname para inst2, e adicionamos o IP e hostname no arquivo hosts. É necessário reiniciar a VM.
 
@@ -203,7 +205,7 @@ Agora, é necessário realizar o primeiro acesso entre as VMs e após esse acess
 
 ``mpiexec -np 4 --host inst1,inst1,inst2,inst2 NPB3.4.1/NPB3.4-MPI/bin/ft.A.x``
 
-Desta forma, estamos executando a aplicação FT classe A com 4 processos lo-calizados 2 em cada instância.  Ainda poderíamos fazer essa delimitação do numero deprocessos usando um arquivo:
+Desta forma, estamos executando a aplicação FT classe A com 4 processos localizados 2 em cada instância.  Ainda poderíamos fazer essa delimitação do número de processos usando um arquivo:
 
 ``echo "inst1 slots=2" > hostsmpi``
 
