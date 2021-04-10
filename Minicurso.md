@@ -124,6 +124,10 @@ Nesta pasta encontra-se as chaves privada (id.rsa) e pública (id.rsa.pub) e o d
 
 ``ssh-keyscan sunstone erad-node1 >> /var/lib/one/.ssh/known_hosts``
 
+Após, gere as chaves SSH nos nodos com o comando:
+
+``ssh-keygen -t rsa``
+
 Agora será necessário distribuir a chave pública (id.rsa.pub) e o arquivo known_hosts. É necessário estar logado com o usuário oneadmin:
 
 ``ssh-copy-id -i /var/lib/one/.ssh/id_rsa.pub erad-node1``
