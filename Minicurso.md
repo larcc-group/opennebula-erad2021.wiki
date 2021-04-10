@@ -54,7 +54,7 @@ Para criar um usuário no OpenNebula, basta acessar o Sunstone, ir em System -> 
 Ainda, quando clicamos no usuario criado podemos fazer uma série de configuração importantes, como estabelecer cotas para utilização dos recursos computacionais e adicionar um chave publica para acesso seguro e exclusivo as VMs criadas por este usuário.
 
 ## Criar uma rede virtual
-Para que haja conexão do Front-end OpenNebula para com os nodos adicionados, assim como das VMs criadas para com a Internet, é necessário que haja uma rede virtual criada. Nesta etapa, é crucial que bridges Linux tenham sido configuradas previamente nos nodos, desta forma as VMs que serão hospedadas nos nodos receberam um IP da rede configurada. Para criar a rede deve-se realizar o login no OpenNebula Sunstone, e na barra esquerda ir em Networks -> Virtual Networks. Clicar no botão verde + e ir em Create.
+Para que haja conexão do Front-end OpenNebula para com os nodos adicionados, assim como das VMs criadas para com a Internet, é necessário que haja uma rede virtual criada. Nesta etapa, é crucial que bridges Linux tenham sido configuradas nos nodos (esse processo será mostrado adiante), desta forma as VMs que serão hospedadas nos nodos receberam um IP da rede configurada. Para criar a rede deve-se realizar o login no OpenNebula Sunstone, e na barra esquerda ir em Networks -> Virtual Networks. Clicar no botão verde + e ir em Create.
 ![rede1](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede_virtual.png)
 Na tela a seguir (aba General) deve-se completar o nome da rede virtual desejado (circulado em vermelho).
 ![rede2](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede1.png)
