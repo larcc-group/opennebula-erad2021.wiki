@@ -34,7 +34,7 @@ Modificar o arquivo ``sudo vim /etc/one/sunstone-server.conf``, comentando as du
 
 Este passo é necessário para desabilitar uma funcionalidade nova do OpenNebula, conhecida como FireEdge, que esta fora do escopo deste minicurso.
 
-## Iniciar o OpenNebula e seus serviço
+## Iniciar o OpenNebula e seus serviços
 **Inicializar serviços OpenNebula:** ``sudo systemctl start opennebula opennebula-sunstone opennebula-fireedge opennebula-gate opennebula-flow``
 
 **Iniciar automaticamente os serviços em cada inicialização:** ``sudo systemctl enable opennebula opennebula-sunstone opennebula-fireedge opennebula-gate opennebula-flow``
