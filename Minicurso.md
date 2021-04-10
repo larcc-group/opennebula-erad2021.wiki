@@ -4,7 +4,7 @@ Esta é a página para documentação do minicurso ERAD 2021 com o passo-a-passo
 
 
 # Instalação do OpenNebula Front-end
-Nesta sessão será descrito como é realizada a instalação e configuração do OpenNebula. Todo o passo-a-passo seguiu a documentação criada pelo time de desenvolvimento do OpenNebula, disponível [aqui](https://docs.opennebula.io/6.0/installation_and_configuration/frontend_installation/install.html).
+Nesta sessão será descrito como é realizada a instalação e configuração do OpenNebula. Todo o passo-a-passo seguiu a documentação criada pelo time de desenvolvimento do OpenNebula, disponível [aqui](https://docs.opennebula.io/6.0/index.html).
 
 ## Configurar o Host Front-end
 
