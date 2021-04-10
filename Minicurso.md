@@ -109,7 +109,15 @@ Atualize o apt: ``apt update``
 
 ## Instalar o Software do OpenNebula Node
 
-Para realizar esta instalação podemos usuar o usuário criado (para realizar login nele, basta digitar su $USER, em nosso caso ``su erad``), e o comando.``sudo apt-get -y install opennebula-node-lxc``
+Para realizar esta instalação podemos utilizar o usuário criado (para realizar login nele, basta digitar su $USER, em nosso caso ``su erad``), e o comando.``sudo apt-get -y install opennebula-node-lxc``
+
+Após, retornamos ao user root para resetar a senha do usuário oneadmin:
+
+``passwd oneadmin``
+
+Ainda com usuário root, realizamos uma configuração no serviço do SSH, permitindo que o login entre máquinas possa ser feito via senha. Para isso iremos em ``vim /etc/ssh/sshd_config`` e procuramos a sintaxe ``PasswordAuthentication``. Para realizar a procura, usando o edito vim, apenas digite / e a sintaxe. Quando encontrarmos, devemos reecrever para permitir, substituindo o no por yes. Agora devemos reiniciar o serviço SSH para que as alterações façam efeito, atravez do comando:
+
+``service sshd restart``
 
 ## Configurar SSH sem senha
 Quando o OpenNebula Front-end foi instalado, ele criou uma chave privada e o usuário oneadmin. É necessário logar no Front-end e usar o usuário oneadmin para realizar as próximas etapas.
@@ -122,11 +130,7 @@ Uma vez logado no usuário oneadmin, entrar na pasta onde está a chave SSH:
 
 Nesta pasta encontra-se as chaves privada (id.rsa) e pública (id.rsa.pub) e o documento com as chaves já autorizadas (authorized_keys). Vale lembrar que os nomes dos nodos nos pŕoximos comandos devem ser substituidos de acordo com os nomes utilizados em seu ambiente. Crie a pasta known_hosts executando o seguinte comando:
 
-``ssh-keyscan sunstone erad-node1 >> /var/lib/one/.ssh/known_hosts``
-
-Após, gere as chaves SSH nos nodos com o comando:
-
-``ssh-keygen -t rsa``
+``ssh-keyscan erad-front erad-node1 erad-node2 >> /var/lib/one/.ssh/known_hosts``
 
 Agora será necessário distribuir a chave pública (id.rsa.pub) e o arquivo known_hosts. É necessário estar logado com o usuário oneadmin:
 
