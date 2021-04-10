@@ -111,8 +111,40 @@ Atualize o apt: ``apt update``
 
 Para realizar esta instalação podemos usuar o usuário criado (para realizar login nele, basta digitar su $USER, em nosso caso ``su erad``), e o comando.``sudo apt-get -y install opennebula-node-lxc``
 
-##Configurar SSH sem senha
-AGUARDANDO
+## Configurar SSH sem senha
+Quando o OpenNebula Front-end foi instalado, ele criou uma chave privada e o usuário oneadmin. É necessário logar no Front-end e usar o usuário oneadmin para realizar as próximas etapas.
+
+**Executar como usuário root:** ``sudo su oneadmin``
+
+Uma vez logado no usuário oneadmin, entrar na pasta onde está a chave SSH:
+
+``cd ~/.ssh/``
+
+Nesta pasta encontra-se as chaves privada (id.rsa) e pública (id.rsa.pub) e o documento com as chaves já autorizadas (authorized_keys). Vale lembrar que os nomes dos nodos nos pŕoximos comandos devem ser substituidos de acordo com os nomes utilizados em seu ambiente. Crie a pasta known_hosts executando o seguinte comando:
+
+``ssh-keyscan sunstone erad-node1 >> /var/lib/one/.ssh/known_hosts``
+
+Agora será necessário distribuir a chave pública (id.rsa.pub) e o arquivo known_hosts. É necessário estar logado com o usuário oneadmin:
+
+``ssh-copy-id -i /var/lib/one/.ssh/id_rsa.pub erad-node1``
+
+``ssh-copy-id -i /var/lib/one/.ssh/id_rsa.pub erad-node2``
+
+``scp -p /var/lib/one/.ssh/known_hosts erad-node1:/var/lib/one/.ssh/``
+
+``scp -p /var/lib/one/.ssh/known_hosts erad-node2:/var/lib/one/.ssh/``
+
+Valide se as conexões SSH estão funcionando. Para isso execute apartir do host Front-end:
+
+``ssh erad-front``
+
+Depois teste a conexão SSH com os nodos apartir do Front-end:
+
+``ssh erad-node1``
+
+``ssh erad-node2``
+
+Lembre-se que a conexão entre os nodos e para com o Front-end deve acontecer no usuário oneadmin sem senha. Desta forma quando as VMs foram criadas o OpenNebula conseguirá copiar as VMs atravez do SSH para os nodos.
 
 
 ## Adicionar o Nodo ao OpenNebula
