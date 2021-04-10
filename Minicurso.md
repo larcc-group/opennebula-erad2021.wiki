@@ -87,7 +87,7 @@ Primeiro devemos **atualizar o sistema com usuário root:** ``apt update -y && a
 
 É necessário modificar o hostname e a lista de hosts. Para isso, modifique o arquivo em ``/etc/hostname`` e em ``/etc/hosts``. No primeiro adicione o nome do host. No segundo arquivo adicione o ip (para verificar o ip do host use o comando ``ip a``) e o nome dado ao host na segunda linha. Agora que temos ambos front-end e hosts com seus devidos nomes, é necessário que todos possuam seus nomes nos arquivos hosts. 
 
-Adicione um usuário com permissões de root. Para isso utilize o comando adduser $USER, substituindo o $USER pelo nome do usuário. Em nosso caso utilizaremos o nome erad ``adduser erad``, digite a senha desejada e confirme a criação do mesmo. Agora utilize o comando ``visudo`` para delegar permissões ao usuário. Dentro do arquivo que será aberto, adicione uma entrada no item **# User privilege specification** linha 20. A primeira entrada será do usuaŕio root. Basta clonar essa linha e substituir o nome do usuário, pelo criado recentemente. Em nosso caso, esta entrada seria ``erad    ALL=(ALL:ALL) ALL``.
+Adicione um usuário com permissões de root. Para isso utilize o comando adduser $USER, substituindo o $USER pelo nome do usuário. Em nosso caso utilizaremos o nome erad ``adduser erad``, digite a senha desejada e confirme a criação do mesmo. Agora utilize o comando ``usermod -a -G sudo $USER`` para delegar permissões ao usuário.
 
 Tambem é necessário configurar um ponte Linux (bridge) na rede dos nodos. Posteriormente, ao definir a rede no OpenNebula, você especificará o nome desta ponte e o OpenNebula saberá que deve conectar a VM a esta ponte, dando-lhe assim conectividade com o dispositivo físico da rede conectado à ponte.
 
