@@ -205,11 +205,9 @@ Apenas no primeiro acesso será necessário aceitar a conexão, a partir da pró
 
 ``cd $HOME; wget https://www.nas.nasa.gov/assets/npb/NPB3.4.1.tar.gz; tar -zxvf NPB3.4.1.tar.gz; cd NPB3.4.1/NPB3.4-MPI/``
 
-Os benchmarks serão compilados usando um arquivo de configuração do compilador e outro da suíte, ambos localizados no diretório config. Por primeiro realizaremos a copia dos arquivos de configuração.
+Os benchmarks serão compilados usando um arquivo de configuração do compilador e outro da suíte, ambos localizados no diretório config. Por primeiro realizaremos a copia do arquivo de configuração.
 
 ``cp config/make.def.template config/make.def``
-
-``cp config/suite.def.template config/suite.def``
 
 Após realizaremos uma alteração no arquivo de compilação, sendo a troca do compilador Fortran para mpifort. Para realizar essas alteração  utilize o comando abaixo:
 
