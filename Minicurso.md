@@ -235,7 +235,7 @@ Agora, é necessário realizar o primeiro acesso entre as VMs e após esse acess
 
 ``mpiexec -np 4 --host inst1,inst1,inst2,inst2 --mca btl self,tcp --mca btl_tcp_if_include eth0 NPB3.4.1/NPB3.4-MPI/bin/ft.B.x``
 
-Desta forma, estamos executando a aplicação FT classe A com 4 processos localizados 2 em cada instância.  Ainda poderíamos fazer essa delimitação do número de processos usando um arquivo:
+Desta forma, estamos executando a aplicação FT classe B com 4 processos localizados 2 em cada instância.  Ainda poderíamos fazer essa delimitação do número de processos usando um arquivo:
 
 ``echo "inst1 slots=2" > hostsmpi``
 
