@@ -213,21 +213,9 @@ Após realizaremos uma alteração no arquivo de compilação, sendo a troca do 
 
 ``sed -i "s/MPIFC = mpif90/MPIFC = mpifort/g" config/make.def``
 
-O arquivo da suíte descreve os benchmarks e tamanhos de execução (definidos em letras). Por padrão todos os programas estão listados para serem compilados com a classe S, mas iremos modificá-los para uma classe com maior entrada de dados. Para realizar isso, execute os comandos a seguir que realizam a inserção das aplicações junto com a classe A no arquivo suite.def.
+Execute o comandos a seguir para compilar a aplicação ft junto com a classe B.
 
-``for bench in bt cg ep ft is lu mg sp; do``
-
-``for size in A; do``
-
-``echo "$bench    $size" >> config/suite.def;``
-
-``done;``
-
-``done``
-
-Agora realizamos a compilação dos programas, utilizando o comando:
-
-``make suite``
+``make ft CLASS=B``
 
 Podemos criar uma template da instância. Para criar, primeiro precisamos nos logar na interface web do OpenNebula, clicar na representação da VM e desligá-la. Após ir no ícone de salvar em verde (mostrado na imagem abaixo) e aguardar o processo terminar.
 
@@ -245,7 +233,7 @@ Ainda, na primeira VM configurada, também é necessário adicionar o IP e hostn
 
 Agora, é necessário realizar o primeiro acesso entre as VMs e após esse acesso, esse processo será realizado sem senha. Assim, através da utilização da template para criar a segunda VM (poderiam ser N VMs), criou-se um ambiente computacional totalmente funcional em menos de 5 minutos. Pode-se então executar uma aplicação usando o seguinte comando:
 
-``mpiexec -np 4 --host inst1,inst1,inst2,inst2 NPB3.4.1/NPB3.4-MPI/bin/ft.A.x``
+``mpiexec -np 4 --host inst1,inst1,inst2,inst2 --mca btl self,tcp --mca btl_tcp_if_include eth0 NPB3.4.1/NPB3.4-MPI/bin/ft.B.x``
 
 Desta forma, estamos executando a aplicação FT classe A com 4 processos localizados 2 em cada instância.  Ainda poderíamos fazer essa delimitação do número de processos usando um arquivo:
 
@@ -255,4 +243,4 @@ Desta forma, estamos executando a aplicação FT classe A com 4 processos locali
 
 Assim, podemos modificar o comando de execução para:
 
-``mpiexec -np 4 --machinefile hostsmpi NPB3.4.1/NPB3.4-MPI/bin/ft.A.x``
+``mpiexec -np 4 --mca btl self,tcp --mca btl_tcp_if_include eth0 --machinefile hostsmpi NPB3.4.1/NPB3.4-MPI/bin/ft.B.x``
