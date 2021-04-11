@@ -187,7 +187,7 @@ Após poucos minutos teremos a VM pronto para acesso.
 ## Experimentação com programas paralelos
 Uma vez criada uma VM, vamos realizar uma experimentação usando programas paralelos com MPI. Para isso, vamos:
 
-**Atualizar o sistema:** ``apt update -y apt upgrade -y``
+**Atualizar o sistema:** ``apt update -y && apt upgrade -y``
 
 **Instalar alguns pacotes:** ``apt install make gfortran openmpi-bin libopenmpi-dev g++ openssh-server vim -y``
 
