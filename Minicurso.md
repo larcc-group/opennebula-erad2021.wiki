@@ -10,9 +10,9 @@ Nesta sessão será descrito como é realizada a instalação e configuração d
 
 Primeiro devemos **atualizar o sistema com usuário root:** ``apt update -y && apt upgrade -y`` e instalar alguns pacotes ``apt-get -y install gnupg wget apt-transport-https vim``
 
-É necessário modificar o hostname e a lista de hosts. Para isso, modifique o arquivo em ``/etc/hostname`` e em ``/etc/hosts``. No primeiro adicione o nome do host (em nosso caso usamos o nome erad-front). No segundo arquivo adicione o ip (para verificar o ip do host use o comando ``ip a``) e o nome dado ao host na segunda linha. Após realizar ambas as alterações reinicia a máquina para aplicá-las (``reboot``).
+É necessário modificar o hostname e a lista de hosts. Para isso, modifique o arquivo em ``/etc/hostname`` e em ``/etc/hosts``. No primeiro adicione o nome do host (em nosso caso usamos o nome erad-front). No segundo arquivo adicione o IP (para verificar o IP do host use o comando ``ip a``) e o nome dado ao host na segunda linha. Após realizar ambas as alterações reinicie a máquina para aplicá-las (``reboot``).
 
-Adicione um usuário com permissões de root. Para isso utilize o comando adduser $USER, substituindo o $USER pelo nome do usuário. Em nosso caso utilizaremos o nome erad ``adduser erad``, digite a senha desejada e confirme a criação do mesmo. Agora utilize o comando ``usermod -a -G sudo erad`` para delegar permissões ao usuário.
+Adicione um usuário com permissões de root. Para isso utilize o comando adduser $USER, substituindo o $USER pelo nome do usuário. Em nosso caso utilizaremos o nome erad ``adduser erad``, digite a senha desejada e confirme a criação do mesmo. Agora utilize o comando ``usermod -a -G sudo erad`` para delegar permissões de sudo ao usuário.
 
 ## Adicionar os repositórios do Opennebula
 
@@ -32,7 +32,7 @@ Modificar o arquivo ``sudo vim /etc/one/sunstone-server.conf``, comentando as du
 
 ``#:public_fireedge_endpoint: http://localhost:2616``
 
-Este passo é necessário para desabilitar uma funcionalidade nova do OpenNebula, conhecida como FireEdge, que esta fora do escopo deste minicurso.
+Este passo é necessário para desabilitar uma funcionalidade nova do OpenNebula conhecida como FireEdge, que esta fora do escopo deste minicurso.
 
 ## Iniciar o OpenNebula e seus serviços
 **Inicializar serviços OpenNebula:** ``sudo systemctl start opennebula opennebula-sunstone opennebula-fireedge opennebula-gate opennebula-flow``
@@ -49,35 +49,20 @@ Por exemplo, o parâmetro AUTH_DRIVER usualmente é mostrado como "core" e parâ
 Caso a instalação tenha sido bem sucedida, podemos fazer login na interface Web no OpenNebula, conhecida como Sunstone. Ela utiliza o endereço IP da máquina Front-end + porta 9869. Vale prestar atenção se essa porta não esta bloqueada. O usuário administrador é o oneadmin e a senha deste é encontrada em ``/var/lib/one/.one/one_auth`` no host Front-end (pode ser modificaficada editando o mesmo arquivo e reiniciando o sistema).
 
 ## Criar Usuário no OpenNebula
-Para criar um usuário no OpenNebula, basta acessar o Sunstone, ir em System -> Users. Ali deve-se clicar no ícone verde + e completar as informações com o nome do usuário e senha. Como exemplo criamos o usuário eradm, visto na imagem abaixo. 
+Para criar um usuário no OpenNebula, basta acessar o Sunstone, ir em System -> Users. Ali deve-se clicar no ícone verde + e completar as informações com o nome do usuário e senha. Como exemplo criamos o usuário erad, visto na imagem abaixo. 
 ![user](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/user1.png)
-Ainda, quando clicamos no usuario criado podemos fazer uma série de configuração importantes, como estabelecer cotas para utilização dos recursos computacionais e adicionar um chave publica para acesso seguro e exclusivo as VMs criadas por este usuário.
-
-## Criar uma rede virtual
-Para que haja conexão do Front-end OpenNebula para com os nodos adicionados, assim como das VMs criadas para com a Internet, é necessário que haja uma rede virtual criada. Nesta etapa, é crucial que bridges Linux tenham sido configuradas nos nodos (esse processo será mostrado adiante), desta forma as VMs que serão hospedadas nos nodos receberam um IP da rede configurada. Para criar a rede deve-se realizar o login no OpenNebula Sunstone, e na barra esquerda ir em Networks -> Virtual Networks. Clicar no botão verde + e ir em Create.
-![rede1](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede_virtual.png)
-Na tela a seguir (aba General) deve-se completar o nome da rede virtual desejado (circulado em vermelho).
-![rede2](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede1.png)
-Na aba Conf deve-se digitar o nome da bridge criada. Em nosso caso é br0.
-![rede3](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede2.png)
-Na aba Address deve-se adicionar o endereço inicial a ser disponibilizado para as VMs e a quantidade de endereços.
-![rede4](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede3.png)
-Por fim, na aba Context deve-se adicionar o endereço IP, máscara de rede, gateway e DNS.
-![rede4](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede4.png)
-Após esta configuração deve-se aplica-la clicando no botão em verde Create e a rede virtual estará criada.
+Ainda, quando clicamos no usuário criado podemos fazer uma série de configurações importantes, como estabelecer cotas para utilização dos recursos computacionais e adicionar um chave pública para acesso seguro e exclusivo as VMs criadas por este usuário.
 
 ## Baixar Templates
-A utilização de templates é uma das principais features da utilização do OpenNebula. Com ela você consegue criar máquinas virtuais já configuradas em poucos minutos. Além disso, o OpenNebula possua um "Marketplace" com templates de SOs para varios virtualizadores já prontas que podem ser usadas como base. Para realizar o download de templates é necessário ir em Storage -> Apps na barra lateral esquerda. Ali pode-se selecionar a template para download e clicar no botão de importar para a datastore, como na imagem abaixo.
+A utilização de templates é uma das principais features do OpenNebula. Com ela você consegue criar máquinas virtuais já configuradas em poucos minutos. Além disso, o OpenNebula possuí um "Marketplace" com templates de SOs para vários virtualizadores já prontas que podem ser usadas como base. Para realizar o download de templates é necessário ir em Storage -> Apps na barra lateral esquerda. Ali pode-se selecionar a template para download e clicar no botão de importar para a datastore, como na imagem abaixo.
 ![template1](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/template1.png)
 Após deve-se adicionar o nome da template e selecionar em qual datastore esta será armazenada. Por fim, deve clicar no botão verde Download.
 ![template2](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/template2.png)
 
-Uma vez que a template foi baixada, vamos dar permissão para o usuario previamente configurado utilizá-la. Para isso, vamos em Templates - VMs, clicamos sob a template e adicionamos as permissões como na imagem abaixo.
+Uma vez que a template foi baixada, vamos dar permissão para o usuário previamente configurado utilizá-la. Para isso, vamos em Templates - VMs, clicamos sob a template e adicionamos as permissões como na imagem abaixo.
 ![tem](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/template.png)
 Além disso, tambem precisamos dar permissão ao disco desta template. Para isso, vamos em Storage - Images e clicamos sob a template. A confgiuração em si é identica a realizada anterior e pode ser vista na imagem abaixo.
 ![temp2](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/template3.png)
-
-Agora o usuário já poderá criar suas VMs apartir dessa template.
 
 # Instalação do OpenNebula Node LXC
 
@@ -85,13 +70,13 @@ Agora o usuário já poderá criar suas VMs apartir dessa template.
 
 Primeiro devemos **atualizar o sistema com usuário root:** ``apt update -y && apt upgrade -y`` e instalar alguns pacotes ``apt-get -y install gnupg wget apt-transport-https vim``
 
-É necessário modificar o hostname e a lista de hosts. Para isso, modifique o arquivo em ``/etc/hostname`` e em ``/etc/hosts``. No primeiro adicione o nome do host. No segundo arquivo adicione o ip (para verificar o ip do host use o comando ``ip a``) e o nome dado ao host na segunda linha. Agora que temos ambos front-end e hosts com seus devidos nomes, é necessário que todos possuam seus nomes nos arquivos hosts. 
+É necessário modificar o hostname e a lista de hosts. Para isso, modifique o arquivo em ``/etc/hostname`` e em ``/etc/hosts``. No primeiro adicione o nome do host. No segundo arquivo adicione o IP (para verificar o ip do host use o comando ``ip a``) e o nome dado ao host na segunda linha. Agora que temos ambos front-end e hosts com seus devidos nomes, é necessário que todos possuam seus nomes nos arquivos hosts. 
 
 Adicione um usuário com permissões de root. Para isso utilize o comando adduser $USER, substituindo o $USER pelo nome do usuário. Em nosso caso utilizaremos o nome erad ``adduser erad``, digite a senha desejada e confirme a criação do mesmo. Agora utilize o comando ``usermod -a -G sudo erad`` para delegar permissões ao usuário.
 
 Tambem é necessário configurar um ponte Linux (bridge) na rede dos nodos. Posteriormente, ao definir a rede no OpenNebula, você especificará o nome desta ponte e o OpenNebula saberá que deve conectar a VM a esta ponte, dando-lhe assim conectividade com o dispositivo físico da rede conectado à ponte.
 
-Para isso crie um arquivo yaml com o seguinte comando: ``sudo touch /etc/netplan/rede.yaml``. Dentro deste arquivo define-se os endereços IP e argumentos da rede, sendo estes individuais para cada máquina. Disponibilizaremos um exemplo deste arquivo [aqui](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede.yaml). Em nosso caso, a interface física presente é a ``eth0`` e sobre esta criaremos a bridge. Abaixo adicionaremos uma imagem alusiva ao conteúdo do arquivo de rede com comentários. Modifique-o conforme o nome/endereços de sua rede.
+Para isso crie um arquivo yaml com o seguinte comando: ``sudo touch /etc/netplan/rede.yaml``. Dentro deste arquivo define-se os endereços IP e argumentos da rede, sendo estes individuais para cada máquina/rede. Disponibilizaremos um exemplo deste arquivo [aqui](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede.yaml). Em nosso caso, a interface física presente é a ``eth0`` e sobre esta criaremos a bridge. Abaixo adicionaremos uma imagem alusiva ao conteúdo do arquivo de rede com comentários. Modifique-o conforme o nome/endereços de sua rede.
 
 ![rede](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede.png)
 
@@ -115,7 +100,7 @@ Após, retornamos ao user root para resetar a senha do usuário oneadmin:
 
 ``passwd oneadmin``
 
-Ainda com usuário root, realizamos uma configuração no serviço do SSH, permitindo que o login entre máquinas possa ser feito via senha. Para isso iremos em ``vim /etc/ssh/sshd_config`` e procuramos a sintaxe ``PasswordAuthentication``. Para realizar a procura, usando o edito vim, apenas digite / e a sintaxe. Quando encontrarmos, devemos reecrever para permitir, substituindo o no por yes. Agora devemos reiniciar o serviço SSH para que as alterações façam efeito, atravez do comando:
+Ainda com usuário root, realizamos uma configuração no serviço do SSH, permitindo que o login entre máquinas possa ser feito via senha. Para isso iremos em ``vim /etc/ssh/sshd_config`` e procuramos a sintaxe ``PasswordAuthentication``. Para realizar a procura, usando o editor vim, apenas digite / e a sintaxe. Quando encontrarmos, devemos reecrever para permitir, substituindo o "no" por "yes". Agora devemos reiniciar o serviço SSH para que as alterações façam efeito, atravez do comando:
 
 ``service sshd restart``
 
@@ -128,7 +113,7 @@ Uma vez logado no usuário oneadmin, entrar na pasta onde está a chave SSH:
 
 ``cd ~/.ssh/``
 
-Nesta pasta encontra-se as chaves privada (id.rsa) e pública (id.rsa.pub) e o documento com as chaves já autorizadas (authorized_keys). Vale lembrar que os nomes dos nodos nos pŕoximos comandos devem ser substituidos de acordo com os nomes utilizados em seu ambiente. Crie a pasta known_hosts executando o seguinte comando:
+Nesta pasta encontra-se as chaves privada (id.rsa) e pública (id.rsa.pub) e o documento com as chaves já autorizadas (authorized_keys). Crie a pasta known_hosts executando o seguinte comando:
 
 ``ssh-keyscan erad-front erad-node1 erad-node2 >> /var/lib/one/.ssh/known_hosts``
 
@@ -152,7 +137,20 @@ Depois teste a conexão SSH com os nodos apartir do Front-end:
 
 ``ssh erad-node2``
 
-Lembre-se que a conexão entre os nodos e para com o Front-end deve acontecer no usuário oneadmin sem senha. Desta forma quando as VMs foram criadas o OpenNebula conseguirá copiar as VMs atravez do SSH para os nodos.
+Lembre-se que a conexão entre os nodos e para com o Front-end deve acontecer no usuário oneadmin sem senha. Desta forma, quando as VMs forem criadas o OpenNebula conseguirá copiá-las atravez do SSH para os nodos.
+
+## Criar uma rede virtual
+Para que haja conexão do Front-end OpenNebula para com os nodos adicionados é necessário que exista uma rede virtual criada. Para criar a rede deve-se realizar o login no OpenNebula Sunstone, e na barra esquerda ir em Networks -> Virtual Networks. Clicar no botão verde + e ir em Create.
+![rede1](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede_virtual.png)
+Na tela a seguir (aba General) deve-se completar o nome da rede virtual desejada (circulado em vermelho).
+![rede2](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede1.png)
+Na aba Conf deve-se digitar o nome da bridge criada. Em nosso caso é br0.
+![rede3](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede2.png)
+Na aba Address deve-se adicionar o endereço inicial a ser disponibilizado para as VMs e a quantidade de endereços.
+![rede4](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede3.png)
+Por fim, na aba Context deve-se adicionar o endereço IP, máscara de rede, gateway e DNS.
+![rede4](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede4.png)
+Após esta configuração deve-se aplica-la clicando no botão em verde Create e a rede virtual estará criada.
 
 
 ## Adicionar o Nodo ao OpenNebula
@@ -176,13 +174,13 @@ Por fim, verifique se a máquina adicionada aparece com o status ON. Isso deve a
 Caso o status apareça como err, verifique o log em ``/var/log/one/oned.log`` do front-end. Provavelmente o problema esta relacionado ao SSH.
 
 # Criar VMs
-A criação de VMs pode ser feito por ambos usuários administradores ou comuns. Aqui usaremos um usuário comum para demonstrar essa etapa. Para isso logamos no Sunstone com o usuário erad.
+A criação de VMs pode ser feita por ambos usuários administradores ou comuns. Aqui usaremos um usuário comum para demonstrar essa etapa. Para isso logamos no Sunstone com o usuário erad.
 ![vm1](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/vm1.png)
 Após vamos na aba VMs (circulado em vermelho)
 ![vm2](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/vm2.png)
 Por fim completamos as informações com o nome das VMs e a quantidade de recursos computacionais.
 ![vm3](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/vm3.png)
-Após poucos minutos teremos a VM pronto para acesso.
+Após poucos minutos teremos a VM pronta para acesso.
 
 ## Experimentação com programas paralelos
 Uma vez criada uma VM, vamos realizar uma experimentação usando programas paralelos com MPI. Para isso, vamos:
@@ -213,7 +211,7 @@ Após realizaremos uma alteração no arquivo de compilação, sendo a troca do 
 
 ``sed -i "s/MPIFC = mpif90/MPIFC = mpifort/g" config/make.def``
 
-Execute o comandos a seguir para compilar a aplicação ft junto com a classe B.
+Execute o comandos a seguir para compilar a aplicação FT junto com a classe B.
 
 ``make ft CLASS=B``
 
@@ -221,7 +219,7 @@ Podemos criar uma template da instância. Para criar, primeiro precisamos nos lo
 
 ![vm](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/vm.png)
 
-Por fim, podemos religar a instância normalmente, clicando no ícone “Play” e criar uma nova VM pré-configurada usando a template. Para realizara criação da VM, deve-se utilizar o processo já descrito no inicio deste documento e selecionar o nome da template salva. Com a nova VM criada, precisamos apenas modificar o nome desta no arquivo hostname para inst2, e adicionamos o IP e hostname no arquivo hosts. É necessário reiniciar a VM.
+Por fim, podemos religar a instância normalmente, clicando no ícone “Play” e criar uma nova VM pré-configurada usando a template. Para realizar a criação da VM, deve-se utilizar o processo já descrito no inicio deste documento e selecionar o nome da template salva. Com a nova VM criada, precisamos apenas modificar o nome desta no arquivo hostname para inst2, e adicionamos o IP e hostname no arquivo hosts. É necessário reiniciar a VM.
 
 ``vim /etc/hostname``
 
@@ -231,7 +229,7 @@ Ainda, na primeira VM configurada, também é necessário adicionar o IP e hostn
 
 ``vim /etc/hosts``
 
-Agora, é necessário realizar o primeiro acesso entre as VMs e após esse acesso, esse processo será realizado sem senha. Assim, através da utilização da template para criar a segunda VM (poderiam ser N VMs), criou-se um ambiente computacional totalmente funcional em menos de 5 minutos. Pode-se então executar uma aplicação usando o seguinte comando:
+Agora podemos realizar o primeiro acesso entre as VMs e após esse, o processo será realizado sem senha. Assim, através da utilização da template para criar a segunda VM (poderiam ser N VMs), criou-se um ambiente computacional totalmente funcional em menos de 5 minutos. Pode-se então executar uma aplicação usando o seguinte comando:
 
 ``mpiexec -np 4 --host inst1,inst1,inst2,inst2 --mca btl self,tcp --mca btl_tcp_if_include eth0 NPB3.4.1/NPB3.4-MPI/bin/ft.B.x``
 
