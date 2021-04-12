@@ -183,7 +183,7 @@ Por fim completamos as informações com o nome das VMs e a quantidade de recurs
 Após poucos minutos teremos a VM pronta para acesso.
 
 # Criar Snapshots
-Snapshots são outra feature que torna a utilização do OpenNebula altamente flexível. Ela permite que seja criado uma cópia instantânea do volume VM, possibilitando sua restauração até este a qualquer momento. Para criar snapshots é necessário clicar sob a VM criada, ir na aba Snapshots e clicar no ícone Take snapshot em verde. Abaixo esse processo é demonstrado com os passos circulados em vermelho.
+Snapshots são outra feature que torna a utilização do OpenNebula altamente flexível. Ela permite que seja criado uma cópia instantânea do volume da VM, possibilitando sua restauração a qualquer momento. Para criar snapshots é necessário clicar sob a VM criada, ir na aba Snapshots e clicar no ícone "Take snapshot" em verde. Abaixo esse processo é demonstrado com os passos circulados em vermelho.
 
 ![snap](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/snap.png)
 
