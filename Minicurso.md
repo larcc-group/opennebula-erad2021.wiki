@@ -8,7 +8,7 @@ Nesta sessão será descrito como é realizada a instalação e configuração d
 
 ## Configurar o Host Front-end
 
-Primeiro devemos **atualizar o sistema com usuário root:** ``apt update -y && apt upgrade -y`` e instalar alguns pacotes ``apt-get -y install gnupg wget apt-transport-https vim``
+Primeiro devemos **atualizar o sistema com usuário root:** ``apt update -y && apt upgrade -y`` e instalar alguns pacotes ``apt -y install gnupg wget apt-transport-https vim``
 
 É necessário modificar o hostname e a lista de hosts. Para isso, modifique o arquivo em ``/etc/hostname`` e em ``/etc/hosts``. No primeiro adicione o nome do host (em nosso caso usamos o nome erad-front). No segundo arquivo adicione o IP (para verificar o IP do host use o comando ``ip a``) e o nome dado ao host na segunda linha. Após realizar ambas as alterações reinicie a máquina para aplicá-las (``reboot``).
 
@@ -24,7 +24,7 @@ Atualize o apt: ``apt update``
 
 ## Instalar o Software do OpenNebula
 
-Para realizar a instalação podemos usuar o usuário criado (para realizar login nele, basta digitar su $USER, em nosso caso ``su erad``), com o comando.``sudo apt-get -y install opennebula opennebula-sunstone opennebula-fireedge opennebula-gate opennebula-flow opennebula-provision``
+Para realizar a instalação podemos usuar o usuário criado (para realizar login nele, basta digitar su $USER, em nosso caso ``su erad``), com o comando.``sudo apt -y install opennebula opennebula-sunstone opennebula-fireedge opennebula-gate opennebula-flow opennebula-provision``
 
 Modificar o arquivo ``sudo vim /etc/one/sunstone-server.conf``, comentando as duas ultimas linhas do arquivo (para comentar basta adicionar o # na frente da linha).
 
@@ -68,7 +68,7 @@ Além disso, tambem precisamos dar permissão ao disco desta template. Para isso
 
 ## Configurar o(s) Hosts que serão usados como nodos da nuvem
 
-Primeiro devemos **atualizar o sistema com usuário root:** ``apt update -y && apt upgrade -y`` e instalar alguns pacotes ``apt-get -y install gnupg wget apt-transport-https vim``
+Primeiro devemos **atualizar o sistema com usuário root:** ``apt update -y && apt upgrade -y`` e instalar alguns pacotes ``apt -y install gnupg wget apt-transport-https vim``
 
 É necessário modificar o hostname e a lista de hosts. Para isso, modifique o arquivo em ``/etc/hostname`` e em ``/etc/hosts``. No primeiro adicione o nome do host. No segundo arquivo adicione o IP (para verificar o ip do host use o comando ``ip a``) e o nome dado ao host na segunda linha. Agora que temos ambos front-end e hosts com seus devidos nomes, é necessário que todos possuam seus nomes nos arquivos hosts. 
 
@@ -94,7 +94,7 @@ Atualize o apt: ``apt update``
 
 ## Instalar o Software do OpenNebula Node
 
-Para realizar esta instalação podemos utilizar o usuário criado (para realizar login nele, basta digitar su $USER, em nosso caso ``su erad``), e o comando.``sudo apt-get -y install opennebula-node-lxc``
+Para realizar esta instalação podemos utilizar o usuário criado (para realizar login nele, basta digitar su $USER, em nosso caso ``su erad``), e o comando.``sudo apt -y install opennebula-node-lxc``
 
 Após, retornamos ao user root para resetar a senha do usuário oneadmin:
 
