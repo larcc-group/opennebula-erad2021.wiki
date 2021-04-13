@@ -117,15 +117,11 @@ Nesta pasta encontra-se as chaves privada (id.rsa) e pública (id.rsa.pub) e o d
 
 ``ssh-keyscan erad-front erad-node1 erad-node2 >> /var/lib/one/.ssh/known_hosts``
 
-Agora será necessário distribuir a chave pública (id.rsa.pub) e o arquivo known_hosts. É necessário estar logado com o usuário oneadmin:
+Agora vamos distribuir a chave pública (id.rsa.pub) e o arquivo known_hosts. É necessário estar logado com o usuário oneadmin:
 
-``ssh-copy-id -i /var/lib/one/.ssh/id_rsa.pub erad-node1``
+``scp -rp /var/lib/one/.ssh erad-node1:/var/lib/one/``
 
-``ssh-copy-id -i /var/lib/one/.ssh/id_rsa.pub erad-node2``
-
-``scp -p /var/lib/one/.ssh/known_hosts erad-node1:/var/lib/one/.ssh/``
-
-``scp -p /var/lib/one/.ssh/known_hosts erad-node2:/var/lib/one/.ssh/``
+``scp -rp /var/lib/one/.ssh erad-node2:/var/lib/one/``
 
 Valide se as conexões SSH estão funcionando. Para isso execute apartir do host Front-end:
 
