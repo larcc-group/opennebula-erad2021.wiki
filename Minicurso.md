@@ -59,7 +59,7 @@ A utilização de templates é uma das principais features do OpenNebula. Com el
 Após deve-se adicionar o nome da template e selecionar em qual datastore esta será armazenada. Por fim, deve clicar no botão verde Download.
 ![template2](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/template2.png)
 
-Uma vez que a template foi baixada, vamos dar permissão para o usuário previamente configurado utilizá-la. Para isso, vamos em Templates - VMs, clicamos sob a template e adicionamos as permissões como na imagem abaixo.
+Enquanto a template esta sendo baixada, vamos dar permissão para o usuário previamente configurado utilizá-la. Para isso, vamos em Templates - VMs, clicamos sob a template e adicionamos as permissões como na imagem abaixo.
 ![tem](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/template.png)
 Além disso, tambem precisamos dar permissão ao disco desta template. Para isso, vamos em Storage - Images e clicamos sob a template. A confgiuração em si é identica a realizada anterior e pode ser vista na imagem abaixo.
 ![temp2](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/template3.png)
