@@ -4,13 +4,13 @@ Esta é a página para documentação do minicurso ERAD 2021 com o passo-a-passo
 
 
 # Instalação do OpenNebula Front-end
-Nesta sessão será descrito como é realizada a instalação e configuração do OpenNebula. Todo o passo-a-passo seguiu a documentação criada pelo time de desenvolvimento do OpenNebula, disponível [aqui](https://docs.opennebula.io/6.0/index.html).
+Nesta seção será descrito como é realizada a instalação e configuração do OpenNebula. Todo o passo-a-passo seguiu a documentação criada pelo time de desenvolvimento do OpenNebula, disponível [aqui](https://docs.opennebula.io/6.0/index.html).
 
 ## Configurar o Host Front-end
 
 Primeiro devemos **atualizar o sistema com usuário root:** ``apt update -y && apt upgrade -y`` e instalar alguns pacotes ``apt -y install gnupg wget apt-transport-https vim``
 
-É necessário modificar o hostname e a lista de hosts. Para isso, modifique o arquivo em ``/etc/hostname`` e em ``/etc/hosts``. No primeiro adicione o nome do host (em nosso caso usamos o nome erad-front). No segundo arquivo adicione o IP (para verificar o IP do host use o comando ``ip a``) e o nome dado ao host na segunda linha. Após realizar ambas as alterações reinicie a máquina para aplicá-las (``reboot``).
+É necessário modificar o hostname e a lista de hosts. No primeiro vamos usar o comando ``sudo hostnamectl set-hostname $NAME``, substituindo o $NAME pelo nome da máquina. A segunda modificação precisa ser manual adicionando o IP (para verificar o IP do host use o comando ``ip a``) e o nome dado ao host na segunda linha do arquivo ``/etc/hosts``.
 
 Adicione um usuário com permissões de root. Para isso utilize o comando adduser $USER, substituindo o $USER pelo nome do usuário. Em nosso caso utilizaremos o nome erad ``adduser erad``, digite a senha desejada e confirme a criação do mesmo. Agora utilize o comando ``usermod -a -G sudo erad`` para delegar permissões de sudo ao usuário.
 
@@ -70,7 +70,7 @@ Além disso, tambem precisamos dar permissão ao disco desta template. Para isso
 
 Primeiro devemos **atualizar o sistema com usuário root:** ``apt update -y && apt upgrade -y`` e instalar alguns pacotes ``apt -y install gnupg wget apt-transport-https vim``
 
-É necessário modificar o hostname e a lista de hosts. Para isso, modifique o arquivo em ``/etc/hostname`` e em ``/etc/hosts``. No primeiro adicione o nome do host. No segundo arquivo adicione o IP (para verificar o ip do host use o comando ``ip a``) e o nome dado ao host na segunda linha. Agora que temos ambos front-end e hosts com seus devidos nomes, é necessário que todos possuam seus nomes nos arquivos hosts. 
+É necessário modificar o hostname e a lista de hosts. No primeiro vamos usar o comando ``sudo hostnamectl set-hostname $NAME``, substituindo o $NAME pelo nome da máquina. A segunda modificação precisa ser manual adicionando o IP (para verificar o IP do host use o comando ``ip a``) e o nome dado ao host na segunda linha do arquivo ``/etc/hosts``.
 
 Adicione um usuário com permissões de root. Para isso utilize o comando adduser $USER, substituindo o $USER pelo nome do usuário. Em nosso caso utilizaremos o nome erad ``adduser erad``, digite a senha desejada e confirme a criação do mesmo. Agora utilize o comando ``usermod -a -G sudo erad`` para delegar permissões ao usuário.
 
@@ -200,7 +200,7 @@ Uma vez criada uma VM, vamos realizar uma experimentação usando programas para
 
 **Instalar alguns pacotes:** ``apt install make gfortran openmpi-bin libopenmpi-dev g++ openssh-server vim -y``
 
-**Editar o hostname:** ``vim /etc/hostname``
+**Editar o hostname:** ``hostnamectl set-hostname $NAME``
 
 **Editar o arquivo hosts:** ``vim /etc/hosts``
 
@@ -230,15 +230,11 @@ Podemos criar uma template da instância. Para criar, primeiro precisamos nos lo
 
 ![vm](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/vm.png)
 
-Por fim, podemos religar a instância normalmente, clicando no ícone “Play” e criar uma nova VM pré-configurada usando a template. Para realizar a criação da VM, deve-se utilizar o processo já descrito no inicio deste documento e selecionar o nome da template salva. Com a nova VM criada, precisamos apenas modificar o nome desta no arquivo hostname para inst2, e adicionamos o IP e hostname no arquivo hosts. É necessário reiniciar a VM.
-
-``vim /etc/hostname``
+Por fim, podemos religar a instância normalmente, clicando no ícone “Play” e criar uma nova VM pré-configurada usando a template. Para realizar a criação da VM, deve-se utilizar o processo já descrito no inicio deste documento e selecionar o nome da template salva. Com a nova VM criada, precisamos apenas adicionar o IP e hostname no arquivo hosts.
 
 ``vim /etc/hosts``
 
 Ainda, na primeira VM configurada, também é necessário adicionar o IP e hostname no arquivo hosts da VM criada a partir da template.
-
-``vim /etc/hosts``
 
 Agora podemos realizar o primeiro acesso entre as VMs e após esse, o processo será realizado sem senha. Assim, através da utilização da template para criar a segunda VM (poderiam ser N VMs), criou-se um ambiente computacional totalmente funcional em menos de 5 minutos. Pode-se então executar uma aplicação usando o seguinte comando:
 
