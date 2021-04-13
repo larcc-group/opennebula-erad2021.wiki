@@ -105,7 +105,7 @@ Ainda com usuário root, realizamos uma configuração no serviço do SSH, permi
 ``service sshd restart``
 
 ## Configurar SSH sem senha
-Quando o OpenNebula Front-end foi instalado, ele criou uma chave privada e o usuário oneadmin. É necessário logar no Front-end e usar o usuário oneadmin para realizar as próximas etapas.
+Quando o OpenNebula Front-end foi instalado, ele criou uma chave privada e o usuário oneadmin. Vamos acessar o Front-end e usar o usuário oneadmin para realizar as próximas etapas.
 
 **Executar como usuário root:** ``sudo su oneadmin``
 
@@ -119,19 +119,29 @@ Nesta pasta encontra-se as chaves privada (id.rsa) e pública (id.rsa.pub) e o d
 
 Agora vamos distribuir a chave pública (id.rsa.pub) e o arquivo known_hosts. É necessário estar logado com o usuário oneadmin:
 
-``scp -rp /var/lib/one/.ssh erad-node1:/var/lib/one/``
+``ssh-copy-id -i /var/lib/one/.ssh/id_rsa.pub erad-node1``
 
-``scp -rp /var/lib/one/.ssh erad-node2:/var/lib/one/``
+``ssh-copy-id -i /var/lib/one/.ssh/id_rsa.pub erad-node2``
+
+``scp -p /var/lib/one/.ssh/known_hosts erad-node1:/var/lib/one/.ssh/``
+
+``scp -p /var/lib/one/.ssh/known_hosts erad-node2:/var/lib/one/.ssh/``
 
 Valide se as conexões SSH estão funcionando. Para isso execute apartir do host Front-end:
 
 ``ssh erad-front``
 
-Depois teste a conexão SSH com os nodos apartir do Front-end:
-
 ``ssh erad-node1``
 
 ``ssh erad-node2``
+
+Nos nodos apenas o usuário oneadmin foi criado, sendo necessário gerar uma chave SSH. Para isso realizamos o login no usuário oneadmin com o comando ``sudo su oneadmin`` e geramos a chave com o comando ``ssh-keygen -t rsa``.
+
+Então realizamos a copia da chave pública para ambos os nodos: 
+
+``ssh-copy-id -i /var/lib/one/.ssh/id_rsa.pub erad-node1``
+
+``ssh-copy-id -i /var/lib/one/.ssh/id_rsa.pub erad-node2``
 
 Lembre-se que a conexão entre os nodos e para com o Front-end deve acontecer no usuário oneadmin sem senha. Desta forma, quando as VMs forem criadas o OpenNebula conseguirá copiá-las atravez do SSH para os nodos.
 
