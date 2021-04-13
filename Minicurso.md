@@ -10,7 +10,9 @@ Nesta seção será descrito como é realizada a instalação e configuração d
 
 Primeiro devemos **atualizar o sistema com usuário root:** ``apt update -y && apt upgrade -y`` e instalar alguns pacotes ``apt -y install gnupg wget apt-transport-https vim``
 
-É necessário modificar o hostname e a lista de hosts. No primeiro vamos usar o comando ``sudo hostnamectl set-hostname $NAME``, substituindo o $NAME pelo nome da máquina. A segunda modificação precisa ser manual adicionando o IP (para verificar o IP do host use o comando ``ip a``) e o nome dado ao host na segunda linha do arquivo ``/etc/hosts``.
+É necessário modificar o hostname e a lista de hosts. No primeiro vamos usar o comando ``sudo hostnamectl set-hostname $NAME``, substituindo o $NAME pelo nome da máquina. A segunda modificação precisa ser manual adicionando o IP (para verificar o IP do host use o comando ``ip a``) e o nome dado ao host na segunda linha do arquivo ``/etc/hosts``. Um exemplo desse arquivo é visto na imagem abaixo:
+
+![hosts](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/hosts.png)
 
 Adicione um usuário com permissões de root. Para isso utilize o comando adduser $USER, substituindo o $USER pelo nome do usuário. Em nosso caso utilizaremos o nome erad ``adduser erad``, digite a senha desejada e confirme a criação do mesmo. Agora utilize o comando ``usermod -a -G sudo erad`` para delegar permissões de sudo ao usuário.
 
