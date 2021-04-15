@@ -156,7 +156,7 @@ Na aba Conf deve-se digitar o nome da bridge criada. Em nosso caso é br0.
 ![rede3](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede2.png)
 Na aba Address deve-se adicionar o endereço inicial a ser disponibilizado para as VMs e a quantidade de endereços.
 ![rede4](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede3.png)
-Por fim, na aba Context deve-se adicionar o endereço IP, máscara de rede, gateway e DNS.
+Por fim, na aba Context deve-se adicionar o endereço IP base, máscara, gateway e DNS de rede.
 ![rede4](https://github.com/larcc-group/opennebula-erad2021/blob/main/img/rede4.png)
 Após esta configuração deve-se aplica-la clicando no botão em verde Create e a rede virtual estará criada.
 
